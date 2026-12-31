@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" id="metaThemeColor" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" id="metaAppTitle" content="Driver Finance Pro" />
+  <title>Driver Finance Pro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand-from: #fbbf24;
+      --brand-to: #eab308;
+      --brand-btn: #f59e0b;
+      --brand-btn-hover: #d97706;
+      --brand-accent: #facc15;
+      --brand-text: #0f172a;
+      --brand-btn-text: #0f172a;
+      --brand-tab: #d97706;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #e2e8f0;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .brand-gradient {
+      background: linear-gradient(135deg, var(--brand-from), var(--brand-to));
+      color: var(--brand-text);
+    }
+    .brand-btn {
+      background-color: var(--brand-btn);
+      color: var(--brand-btn-text);
+    }
+    .brand-btn:hover { background-color: var(--brand-btn-hover); }
+    .brand-accent-text { color: var(--brand-accent); }
+    .brand-badge { background-color: var(--brand-accent); color: #0f172a; }
+    .tab-active { color: var(--brand-tab) !important; }
+    .tab-active svg { transform: translateY(-2px); }
+    .svc-btn-active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+    /* Mode Gelap */
+    body.dark {
+      background-color: #020617;
+      color: #e2e8f0;
+    }
+    body.dark .app-header {
+      background:
+        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.22), transparent 48%),
+        radial-gradient(circle at 88% 10%, rgba(250, 204, 21, 0.16), transparent 45%),
+        linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid #334155;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+    body.dark .app-header-card {
+      background-color: rgba(15, 23, 42, 0.68);
+      border-color: rgba(148, 163, 184, 0.28);
+    }
+    body.dark .bg-white { background-color: #0f172a !important; color: #e2e8f0; }
+    body.dark .bg-slate-50, body.dark .bg-slate-50\/90, body.dark .bg-slate-50\/80, body.dark .bg-slate-100, body.dark .bg-slate-100\/70 { background-color: #1e293b !important; color: #e2e8f0; }
+    body.dark .border-slate-100, body.dark .border-slate-200, body.dark .border-slate-200\/70, body.dark .border-slate-200\/80 { border-color: #334155 !important; }
+    body.dark .text-slate-900, body.dark .text-slate-800, body.dark .text-slate-700 { color: #f1f5f9 !important; }
+    body.dark .text-slate-600, body.dark .text-slate-500 { color: #94a3b8 !important; }
+    body.dark .bg-slate-200\/70 { background-color: #1e293b !important; }
+    body.dark .bg-slate-200\/70 .text-slate-600 { color: #cbd5e1 !important; }
+    body.dark #btnModeKotor.bg-white, body.dark #btnModeBersih.bg-white { background-color: #334155 !important; color: #f8fafc !important; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
+    body.dark input, body.dark select { background-color: #0f172a !important; color: #f1f5f9 !important; border-color: #475569 !important; }
+    body.dark nav { background-color: #0f172a !important; border-color: #1e293b !important; }
+    body.dark .bg-sky-50, body.dark .bg-sky-50\/70 { background-color: rgba(12, 74, 110, 0.35) !important; border-color: rgba(56, 189, 248, 0.3) !important; }
+    body.dark .bg-amber-50, body.dark .bg-amber-50\/70 { background-color: rgba(120, 53, 15, 0.35) !important; border-color: rgba(251, 191, 36, 0.3) !important; }
+    body.dark .bg-rose-50, body.dark .bg-rose-50\/60 { background-color: rgba(136, 19, 55, 0.35) !important; border-color: rgba(251, 113, 133, 0.3) !important; }
+    body.dark .bg-emerald-50 { background-color: rgba(6, 78, 59, 0.35) !important; border-color: rgba(52, 211, 153, 0.3) !important; }
+    body.dark .text-sky-900 { color: #bae6fd !important; }
+    body.dark .text-amber-800 { color: #fde68a !important; }
+    body.dark .text-rose-700 { color: #fecdd3 !important; }
+    body.dark .text-emerald-700 { color: #a7f3d0 !important; }
+    body.dark .text-sky-800\/80 { color: #bae6fd !important; }
+    body.dark .text-sky-700 { color: #7dd3fc !important; }
+    .svc-btn-active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; box-shadow: 0 6px 14px -6px rgba(15,23,42,0.45); }
+    body.dark .svc-btn-active { background-color: var(--brand-btn) !important; color: var(--brand-btn-text) !important; border-color: var(--brand-accent) !important; box-shadow: 0 6px 16px -4px rgba(0,0,0,0.6); }
+    .card-soft { box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.18); }
+    body.dark .card-soft { box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.65); }
+
+    /* Animasi Transisi Halus */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-animate { animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <!-- ==================== LAYAR LOGIN ==================== -->
+  <div id="loginOverlay" class="fixed inset-0 z-50 bg-slate-900/95 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+      <div class="brand-gradient p-6 text-center">
+        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-slate-900 brand-accent-text flex items-center justify-center shadow-lg">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 13a8 8 0 0116 0v2a3 3 0 01-3 3h-2.5l-1.5 1.5h-2L9.5 18H7a3 3 0 01-3-3v-2z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10h8v3.5a2 2 0 01-2 2h-4a2 2 0 01-2-2V10z"/>
+          </svg>
+        </div>
+        <h1 id="loginAppTitle" class="text-xl font-extrabold tracking-tight">Driver Finance Pro</h1>
+        <p class="text-xs font-medium opacity-80 mt-0.5">Pengelolaan Keuangan Driver</p>
+      </div>
+
+      <form action="javascript:void(0);" class="p-6 space-y-4">
+        <div>
+          <label for="loginId" class="block text-xs font-semibold text-slate-600 mb-1">ID Driver</label>
+          <input id="loginId" type="text" autocomplete="username" placeholder="Masukkan ID Driver"
+            onkeydown="if(event.key==='Enter') handleLogin(event)"
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-slate-900 outline-none text-sm font-medium" />
+        </div>
+
+        <div>
+          <label for="loginPass" class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+          <div class="relative">
+            <input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan Password"
+              onkeydown="if(event.key==='Enter') handleLogin(event)"
+              class="w-full px-4 py-3 pr-11 rounded-xl border border-slate-200 focus:border-slate-900 outline-none text-sm font-medium" />
+            <button type="button" onclick="togglePasswordVisibility('loginPass')" aria-label="Lihat password"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p id="loginError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 text-center">
+          ID atau Password salah. Silakan coba lagi.
+        </p>
+
+        <button type="button" onclick="handleLogin(event)"
+          class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.98] brand-accent-text font-bold text-sm shadow-md transition">
+          Masuk
+        </button>
+
+        <div class="flex items-center justify-between pt-1">
+          <button type="button" onclick="openResetAuthModal()" class="text-xs font-semibold text-slate-500 hover:text-slate-800">
+            Lupa ID / Password?
+          </button>
+          <button type="button" onclick="openGuideModal()" class="text-xs font-semibold text-sky-600 hover:text-sky-700">
+            Panduan Pengguna
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PANDUAN PENGGUNA BARU ==================== -->
+  <div id="guideModal" class="hidden fixed inset-0 z-[65] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl p-5 space-y-3 max-h-[85vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-extrabold text-slate-900">📖 Panduan Pengguna Baru</h2>
+        <button type="button" onclick="closeGuideModal()" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
+      </div>
+      <div class="space-y-2.5 text-xs text-slate-700 leading-relaxed">
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3">
+          <p class="font-bold text-amber-800 mb-1">1. Akses Awal (Login Lokal)</p>
+          <p>ID default: <strong>driver</strong> • Password: <strong>1234</strong> • PIN Reset: <strong>0000</strong>. Segera ubah di tab <strong>Pengaturan → Keamanan Akun</strong>.</p>
+        </div>
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3">
+          <p class="font-bold text-sky-900 mb-1">2. Penyimpanan Data</p>
+          <p>Data tersimpan otomatis di HP Anda secara terpisah &amp; pribadi. Gunakan <strong>Backup JSON</strong> atau <strong>Sinkronisasi Cloud</strong> (Google Apps Script milik Anda sendiri) agar data aman saat ganti HP.</p>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+          <p class="font-bold text-emerald-700 mb-1">3. Fitur Utama</p>
+          <p>• <strong>Catat:</strong> Hitung komisi, PPN, servis, &amp; pajak otomatis.<br>• <strong>Biaya:</strong> Pengingat ganti oli &amp; celengan target pajak/biaya lain.<br>• <strong>Riwayat:</strong> Filter Hari Ini, subtotal harian, CSV &amp; Salin WA.</p>
+        </div>
+      </div>
+      <button type="button" onclick="closeGuideModal()" class="w-full py-2.5 rounded-xl bg-slate-900 brand-accent-text font-bold text-xs">
+        Mengerti &amp; Tutup
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL RESET AUTH ==================== -->
+  <div id="resetAuthModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-900">Reset ID &amp; Password</h2>
+        <button type="button" onclick="closeResetAuthModal()" class="text-slate-400 hover:text-slate-600 p-1">✕</button>
+      </div>
+      <p class="text-xs text-slate-500">Masukkan PIN Cadangan / Kode Pemulihan untuk mengatur ulang akses Anda.</p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">PIN Cadangan</label>
+          <input id="resetPinInput" type="password" placeholder="Masukkan PIN Cadangan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">ID Driver Baru</label>
+          <input id="resetNewId" type="text" placeholder="Contoh: budi123" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Password Baru</label>
+          <input id="resetNewPass" type="password" placeholder="Minimal 4 karakter" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none text-sm" />
+        </div>
+      </div>
+      <p id="resetAuthError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 px-3 py-2 rounded-xl"></p>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="closeResetAuthModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm">Batal</button>
+        <button type="button" onclick="confirmResetAuth()" class="flex-1 py-2.5 rounded-xl brand-btn font-bold text-sm">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KONFIRMASI ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl p-6 space-y-4">
+      <h3 id="confirmTitle" class="text-base font-bold text-slate-900">Konfirmasi</h3>
+      <p id="confirmMessage" class="text-xs text-slate-600 leading-relaxed"></p>
+      <div id="confirmPasswordWrap" class="hidden space-y-1.5">
+        <label for="confirmPasswordInput" class="block text-[11px] font-semibold text-slate-600">Masukkan Password Akun</label>
+        <input id="confirmPasswordInput" type="password" placeholder="Password saat ini"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none text-sm" />
+        <p id="confirmPasswordError" class="hidden text-[11px] font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-1.5"></p>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-sm">Batal</button>
+        <button type="button" id="confirmOkBtn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[70] bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-2xl shadow-xl text-center whitespace-normal leading-snug max-w-[92vw]"></div>
+
+  <!-- ==================== HEADER UTAMA ==================== -->
+  <header class="app-header bg-slate-900 text-white px-4 pt-5 pb-6 rounded-b-3xl shadow-lg">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span id="headerOperatorBadge" class="px-2 py-0.5 rounded-md brand-badge text-[10px] font-extrabold uppercase tracking-wider shrink-0">Maxim</span>
+          <h1 id="headerAppTitle" class="text-lg font-extrabold tracking-tight truncate">Driver Finance Pro</h1>
+        </div>
+        <p class="text-[11px] text-slate-400 mt-0.5">Pengelolaan Keuangan Driver</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="btnDarkMode" onclick="toggleDarkMode()" title="Ganti Tema Gelap/Terang"
+          class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 transition">
+          <svg id="iconMoon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+          <svg id="iconSun" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+        </button>
+        <button type="button" onclick="lockApp()" title="Kunci Aplikasi"
+          class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 brand-accent-text transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-lg mx-auto grid grid-cols-2 gap-3 mt-4">
+      <div class="app-header-card bg-slate-800/80 border border-slate-700/60 rounded-2xl p-3">
+        <p class="text-[11px] text-slate-400">Saldo Bersih Total</p>
+        <p id="headerSaldoBersih" class="text-lg font-extrabold text-emerald-400 mt-0.5">Rp 0</p>
+      </div>
+      <div class="app-header-card bg-slate-800/80 border border-slate-700/60 rounded-2xl p-3">
+        <p class="text-[11px] text-slate-400">Tabungan Servis</p>
+        <p id="headerSaldoServis" class="text-lg font-extrabold brand-accent-text mt-0.5">Rp 0</p>
+      </div>
+    </div>
+
+    <!-- Progress Target Harian -->
+    <div id="dailyTargetWrap" class="hidden max-w-lg mx-auto mt-3 app-header-card bg-slate-800/80 border border-slate-700/60 rounded-2xl p-3 space-y-1.5">
+      <div class="flex items-center justify-between text-[11px]">
+        <span class="text-slate-300 font-semibold">Target Harian</span>
+        <span id="dailyTargetLabel" class="font-bold text-emerald-400">0%</span>
+      </div>
+      <div class="w-full h-2 bg-slate-700 rounded-full overflow-hidden">
+        <div id="dailyTargetBar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width:0%"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA ==================== -->
+  <main class="max-w-lg mx-auto px-4 mt-4 space-y-4">
+
+    <!-- TAB 1: CATAT -->
+    <section id="tab-catat" class="space-y-4">
+      <div class="bg-slate-50/90 card-soft rounded-3xl border border-slate-200/80 p-4 space-y-4">
+        <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200/70">
+          <div>
+            <h2 id="formIncomeTitle" class="text-sm font-extrabold text-slate-900">Catat Pendapatan Harian</h2>
+            <p class="text-[10px] text-slate-500 mt-0.5">Isi nominal, potongan, dan biaya secara berurutan</p>
+          </div>
+          <span id="editBadge" class="hidden px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Mode Edit</span>
+        </div>
+
+        <!-- Jenis Layanan -->
+        <div class="space-y-1.5">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-slate-700 px-1 flex items-center gap-1.5"><span>🛵</span> Pilih Layanan</p>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" id="btnSvcBike" onclick="setServiceType('bike', true)"
+              class="svc-btn-active py-2.5 px-1 rounded-xl border border-slate-200 text-[11px] font-bold transition">🛵 Bike</button>
+            <button type="button" id="btnSvcFood" onclick="setServiceType('food', true)"
+              class="py-2.5 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 text-[11px] font-bold transition">🍔 Food</button>
+            <button type="button" id="btnSvcDelivery" onclick="setServiceType('delivery', true)"
+              class="py-2.5 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 text-[11px] font-bold transition">📦 Delivery</button>
+            <button type="button" id="btnSvcOther" onclick="setServiceType('other', true)"
+              class="py-2.5 px-1 rounded-xl border border-slate-200 bg-white text-slate-600 text-[11px] font-bold transition">✨ Lainnya</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 bg-slate-200/70 p-1 rounded-2xl">
+          <button type="button" id="btnModeKotor" onclick="setIncomeMode('kotor')"
+            class="py-2 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-sm transition">Input Kotor</button>
+          <button type="button" id="btnModeBersih" onclick="setIncomeMode('bersih')"
+            class="py-2 rounded-xl text-xs font-bold text-slate-600 transition">Input Bersih</button>
+        </div>
+
+        <!-- Tanggal & Nominal (Aksen Biru Lembut - UTAMA) -->
+        <div class="bg-sky-50/70 border-2 border-sky-400 shadow-md rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-sky-900 flex items-center gap-1.5"><span>💰</span> Tanggal &amp; Pendapatan</p>
+            <span class="px-2 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-extrabold uppercase tracking-wider">UTAMA</span>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <label id="lblNominalUtama" class="block text-xs font-extrabold text-sky-900 mb-1.5">Pendapatan Kotor (Rp)</label>
+              <div class="relative">
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-base font-extrabold text-sky-700">Rp</span>
+                <input id="inputNominal" type="text" inputmode="numeric" placeholder="0"
+                  oninput="formatInputRibuan(this); updateLiveCalc();"
+                  class="w-full pl-11 pr-4 py-3.5 rounded-xl border-2 border-sky-300 focus:border-sky-600 bg-white outline-none text-xl font-extrabold text-slate-900 shadow-sm transition" />
+              </div>
+              <p class="text-[11px] font-medium text-sky-800/80 mt-1.5">Masukkan jumlah pendapatan Anda untuk menghitung otomatis.</p>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-sky-900 mb-1">Tanggal</label>
+              <input id="inputTanggal" type="date"
+                class="w-full px-3 py-2.5 rounded-xl border border-sky-200 bg-white outline-none text-xs font-semibold" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Pengaturan Potongan & PPN (Aksen Amber Lembut) -->
+        <div id="wrapPotonganKotor" class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3.5 space-y-2.5">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800 flex items-center gap-1.5"><span>⚙️</span> Potongan Aplikasi &amp; PPN</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-bold text-amber-800 mb-1">Komisi Aplikasi (%)</label>
+              <input id="inputPersenPotongan" type="number" step="0.1" min="0" max="100" value="8"
+                oninput="updateLiveCalc()"
+                class="w-full px-3 py-2 rounded-xl border border-amber-200 bg-white text-xs font-bold" />
+            </div>
+            <div id="wrapInputPpn" onclick="if(!document.getElementById('chkPpnActive').checked) showToast('Centang \'Hitung PPN...\' terlebih dahulu untuk mengubah tarif PPN.')">
+              <label class="block text-[10px] font-bold text-amber-800 mb-1">Tarif PPN dari Komisi (%)</label>
+              <input id="inputPersenPpn" type="number" step="0.1" min="0" max="100" value="11"
+                oninput="updateLiveCalc()"
+                class="w-full px-3 py-2 rounded-xl border border-amber-200 bg-white text-xs font-bold disabled:opacity-50 disabled:pointer-events-none" />
+            </div>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none">
+            <input id="chkPpnActive" type="checkbox" checked onchange="updateLiveCalc()" class="w-4 h-4 accent-sky-600 rounded" />
+            <span class="text-[11px] font-semibold text-amber-800">Hitung PPN dari nominal komisi aplikasi</span>
+          </label>
+        </div>
+
+        <!-- Alokasi Servis & Pajak -->
+        <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-3.5 space-y-2.5">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800 flex items-center gap-1.5"><span>🛠️</span> Tabungan Servis &amp; Pajak</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-bold text-amber-800 mb-1">Alokasi Servis (%)</label>
+              <input id="inputPersenServis" type="number" step="0.5" min="0" max="100" value="10"
+                oninput="updateLiveCalc()"
+                class="w-full px-3 py-2 rounded-xl border border-amber-200 bg-white text-xs font-bold" />
+            </div>
+            <div id="wrapInputPajak" onclick="if(!document.getElementById('chkPajakActive').checked) showToast('Centang \'Aktifkan alokasi Pajak / Biaya Lain\' terlebih dahulu.')">
+              <label class="block text-[10px] font-bold text-sky-900 mb-1">Alokasi Pajak/Lain (%)</label>
+              <input id="inputPersenPajak" type="number" step="0.5" min="0" max="100" value="0"
+                oninput="updateLiveCalc()"
+                class="w-full px-3 py-2 rounded-xl border border-sky-200 bg-white text-xs font-bold disabled:opacity-50 disabled:pointer-events-none" />
+            </div>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer select-none">
+            <input id="chkPajakActive" type="checkbox" onchange="updateLiveCalc()" class="w-4 h-4 accent-sky-600 rounded" />
+            <span class="text-[11px] font-semibold text-slate-700">Aktifkan alokasi Pajak / Biaya Lain</span>
+          </label>
+        </div>
+
+        <!-- Bensin & Pengeluaran Lain (Aksen Rose Lembut) -->
+        <div class="bg-rose-50/60 border border-rose-200 rounded-2xl p-3.5 space-y-2.5">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-rose-700 flex items-center gap-1.5"><span>⛽</span> Biaya Operasional</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[10px] font-bold text-rose-700 mb-1">Bensin (Rp)</label>
+              <input id="inputBensin" type="text" inputmode="numeric" placeholder="0"
+                oninput="formatInputRibuan(this); updateLiveCalc();"
+                class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white outline-none text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-rose-700 mb-1">Pengeluaran Lain (Rp)</label>
+              <input id="inputLainnya" type="text" inputmode="numeric" placeholder="0"
+                oninput="formatInputRibuan(this); updateLiveCalc();"
+                class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white outline-none text-xs font-bold" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-rose-700 mb-1">Kategori Lainnya</label>
+            <select id="inputKategoriLainnya"
+              class="w-full px-3 py-2 rounded-xl border border-rose-200 bg-white outline-none text-xs font-semibold">
+              <option value="Makan/Minum">Makan/Minum</option>
+              <option value="Parkir/Tol">Parkir/Tol</option>
+              <option value="Pulsa/Kuota">Pulsa/Kuota</option>
+              <option value="Cuci Motor/Mobil">Cuci Motor/Mobil</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Catatan (Aksen Slate Lembut) -->
+        <div class="bg-slate-100/70 border border-slate-200 rounded-2xl p-3.5">
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5 flex items-center gap-1.5"><span>📝</span> Catatan (Opsional)</label>
+          <input id="inputCatatan" type="text" placeholder="Misal: Hujan sore, orderan ramai"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white outline-none text-xs" />
+        </div>
+
+        <!-- Rincian Otomatis -->
+        <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-2 shadow-lg">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-extrabold uppercase tracking-wider brand-accent-text flex items-center gap-1.5"><span>📊</span> Ringkasan Otomatis</p>
+            <span class="text-[10px] text-slate-400">Real-time</span>
+          </div>
+          <div class="grid grid-cols-2 gap-y-1.5 text-xs">
+            <span class="text-slate-400">Komisi Aplikasi (<span id="lblPersenPot">8</span>%)</span>
+            <span id="calcPotongan" class="text-right font-semibold text-rose-300">-Rp 0</span>
+
+            <span class="text-slate-400">PPN (<span id="lblPersenPpn">11</span>% dari komisi)</span>
+            <span id="calcPpn" class="text-right font-semibold text-rose-300">-Rp 0</span>
+
+            <span class="text-slate-400">Alokasi Servis (<span id="lblPersenServis">10</span>%)</span>
+            <span id="calcServis" class="text-right font-semibold brand-accent-text">-Rp 0</span>
+
+            <span id="rowCalcPajakLbl" class="hidden text-slate-400">Alokasi Pajak/Lain (<span id="lblPersenPajak">0</span>%)</span>
+            <span id="calcPajak" class="hidden text-right font-semibold text-sky-300">-Rp 0</span>
+
+            <span class="text-slate-400">Bensin + Lainnya</span>
+            <span id="calcPengeluaran" class="text-right font-semibold text-rose-300">-Rp 0</span>
+          </div>
+          <div class="border-t border-slate-700 pt-2.5 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-200">Laba Bersih</span>
+            <span id="calcLaba" class="text-lg font-extrabold text-emerald-400">Rp 0</span>
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" id="btnCancelEdit" onclick="resetIncomeForm()"
+            class="hidden px-4 py-3 rounded-xl border border-slate-200 bg-white text-slate-600 font-bold text-xs">Batal</button>
+          <button type="button" id="btnSaveIncome" onclick="saveIncome()"
+            class="flex-1 py-3.5 rounded-xl brand-btn active:scale-[0.98] font-extrabold text-sm shadow-md transition">
+            Simpan Catatan
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SERVIS & ODOMETER -->
+    <section id="tab-servis" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/70 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-extrabold text-slate-900">Status Odometer &amp; Ganti Oli</h2>
+          <span id="oilStatusBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600">Belum Ada Data</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">KM Saat Ini (Opsional)</label>
+            <input id="inputCurrentOdo" type="number" min="0" placeholder="Misal: 25400" onchange="saveCurrentOdo()"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold" />
+          </div>
+          <div class="bg-slate-50 rounded-xl p-2.5 flex flex-col justify-center">
+            <p class="text-[10px] text-slate-500">Target Ganti Oli Berikutnya</p>
+            <p id="nextOilKm" class="text-sm font-extrabold text-slate-900">-</p>
+          </div>
+        </div>
+        <p id="oilReminderText" class="text-xs font-semibold text-slate-600 bg-slate-50 px-3 py-2 rounded-xl"></p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/70 p-4 space-y-3">
+        <h2 class="text-sm font-extrabold text-slate-900">Catat Pengeluaran Servis / Oli</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Tanggal</label>
+            <input id="srvDate" type="date" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Biaya (Rp)</label>
+            <input id="srvCost" type="text" inputmode="numeric" placeholder="0" oninput="formatInputRibuan(this)"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">Jenis Servis</label>
+            <input id="srvType" type="text" placeholder="Ganti Oli / Ban / Kampas"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-1">KM Odometer</label>
+            <input id="srvOdo" type="number" min="0" placeholder="25000"
+              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold" />
+          </div>
+        </div>
+        <label class="flex items-center gap-2 cursor-pointer select-none">
+          <input id="srvIsOil" type="checkbox" checked class="w-4 h-4 accent-slate-900 rounded" />
+          <span class="text-xs text-slate-700 font-medium">Ini adalah penggantian oli</span>
+        </label>
+        <button type="button" onclick="saveService()"
+          class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 brand-accent-text font-bold text-xs">
+          Simpan Riwayat Servis
+        </button>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/70 p-4 space-y-2">
+        <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Riwayat Servis</h3>
+        <div id="serviceList" class="space-y-2"></div>
+      </div>
+
+      <!-- Target Alokasi Pajak & Biaya Lain -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/70 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-extrabold text-slate-900">🎯 Target Pajak &amp; Biaya Lain</h2>
+          <span id="pajakPoolSaldo" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-100 text-sky-800">Rp 0</span>
+        </div>
+        <p class="text-[11px] text-slate-500">Saldo otomatis terkumpul dari setiap transaksi yang mengaktifkan <strong>Alokasi Pajak / Biaya Lain</strong>.</p>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="col-span-2">
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Nama Target</label>
+            <input id="tgtName" type="text" placeholder="Misal: Pajak STNK / Cicilan / Ban"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Nominal Target (Rp)</label>
+            <input id="tgtAmount" type="text" inputmode="numeric" placeholder="0" oninput="formatInputRibuan(this)"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Jatuh Tempo (Opsional)</label>
+            <input id="tgtDue" type="date" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+          </div>
+        </div>
+        <button type="button" onclick="saveCostTarget()"
+          class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs">
+          + Tambah Target Biaya
+        </button>
+
+        <div id="costTargetList" class="space-y-2 pt-1"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RIWAYAT & REKAP -->
+    <section id="tab-riwayat" class="hidden space-y-4">
+      <div id="backupReminderBanner" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3 flex items-center justify-between gap-2 text-xs">
+        <span class="text-amber-800 font-semibold">⚠️ Sudah lebih dari 7 hari belum Backup data.</span>
+        <button type="button" onclick="switchTab('pengaturan')" class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-900 font-bold text-[10px] shrink-0">Backup</button>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/70 p-4 space-y-3">
+        <div class="grid grid-cols-5 gap-1 bg-slate-100 p-1 rounded-2xl">
+          <button type="button" onclick="setPeriodFilter('all')" id="flt-all" class="py-1.5 rounded-xl text-[10px] font-bold bg-white shadow-sm text-slate-900">Semua</button>
+          <button type="button" onclick="setPeriodFilter('today')" id="flt-today" class="py-1.5 rounded-xl text-[10px] font-bold text-slate-500">Hari Ini</button>
+          <button type="button" onclick="setPeriodFilter('month')" id="flt-month" class="py-1.5 rounded-xl text-[10px] font-bold text-slate-500">Bulan Ini</button>
+          <button type="button" onclick="setPeriodFilter('week')" id="flt-week" class="py-1.5 rounded-xl text-[10px] font-bold text-slate-500">7 Hari</button>
+          <button type="button" onclick="setPeriodFilter('range')" id="flt-range" class="py-1.5 rounded-xl text-[10px] font-bold text-slate-500">Rentang</button>
+        </div>
+
+        <div id="dateRangeBox" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-500 mb-1">Dari Tanggal</label>
+              <input id="rangeStart" type="date" onchange="renderHistory()" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-500 mb-1">Sampai Tanggal</label>
+              <input id="rangeEnd" type="date" onchange="renderHistory()" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 text-xs" />
+            </div>
+          </div>
+          <button type="button" onclick="confirmDeleteRange()"
+            class="w-full py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold">
+            Hapus Data pada Rentang Ini
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="bg-slate-50 rounded-2xl p-3">
+            <p class="text-[10px] text-slate-500">Total Kotor</p>
+            <p id="rekapKotor" class="font-extrabold text-slate-900 mt-0.5">Rp 0</p>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-3">
+            <p class="text-[10px] text-slate-500">Komisi + PPN</p>
+            <p id="rekapPotongan" class="font-extrabold text-rose-600 mt-0.5">Rp 0</p>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-3">
+            <p class="text-[10px] text-slate-500">Alokasi Servis</p>
+            <p id="rekapServis" class="font-extrabold text-amber-600 mt-0.5">Rp 0</p>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-3">
+            <p class="text-[10px] text-slate-500">Laba Bersih</p>
+            <p id="rekapLaba" class="font-extrabold text-emerald-600 mt-0.5">Rp 0</p>
+          </div>
+        </div>
+        <div id="rekapPajakRow" class="hidden flex items-center justify-between bg-sky-50 border border-sky-200/80 rounded-2xl px-3.5 py-2 text-xs">
+          <span class="font-semibold text-sky-900">Alokasi Pajak / Biaya Lain</span>
+          <span id="rekapPajak" class="font-extrabold text-sky-700">Rp 0</span>
+        </div>
+
+        <!-- Rekap Laba Bersih per Layanan -->
+        <div class="bg-slate-50/80 border border-slate-200/70 rounded-2xl p-3 space-y-2">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Laba Bersih per Layanan</p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="flex items-center justify-between bg-white px-2.5 py-2 rounded-xl border border-slate-100">
+              <span class="font-semibold text-sky-700">🛵 Bike</span>
+              <span id="rekapSvcBike" class="font-extrabold text-slate-800">Rp 0</span>
+            </div>
+            <div class="flex items-center justify-between bg-white px-2.5 py-2 rounded-xl border border-slate-100">
+              <span class="font-semibold text-orange-700">🍔 Food</span>
+              <span id="rekapSvcFood" class="font-extrabold text-slate-800">Rp 0</span>
+            </div>
+            <div class="flex items-center justify-between bg-white px-2.5 py-2 rounded-xl border border-slate-100">
+              <span class="font-semibold text-purple-700">📦 Delivery</span>
+              <span id="rekapSvcDelivery" class="font-extrabold text-slate-800">Rp 0</span>
+            </div>
+            <div class="flex items-center justify-between bg-white px-2.5 py-2 rounded-xl border border-slate-100">
+              <span class="font-semibold text-teal-700">✨ Lainnya</span>
+              <span id="rekapSvcOther" class="font-extrabold text-slate-800">Rp 0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="exportCSV()" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+            Ekspor CSV
+          </button>
+          <button type="button" onclick="copyWhatsAppSummary()" class="py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 brand-accent-text font-bold text-xs">
+            Salin WA
+          </button>
+        </div>
+      </div>
+
+      <div id="historyList" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 4: PENGATURAN & CLOUD -->
+    <section id="tab-pengaturan" class="hidden space-y-4">
+      <!-- Tema & Judul -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/70 p-4 space-y-3">
+        <h2 class="text-sm font-extrabold text-slate-900">Judul &amp; Tema Warna Operator</h2>
+        <div>
+          <label class="block text-[10px] font-semibold text-slate-500 mb-1">Judul Aplikasi</label>
+          <input id="setAppTitle" type="text" placeholder="Driver Finance Pro" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="applyThemePreset('maxim', true)" class="py-2 rounded-xl border border-amber-300 bg-amber-400 text-slate-900 text-[11px] font-bold">Maxim</button>
+          <button type="button" onclick="applyThemePreset('gojek', true)" class="py-2 rounded-xl border border-emerald-600 bg-emerald-600 text-white text-[11px] font-bold">Gojek</button>
+          <button type="button" onclick="applyThemePreset('grab', true)" class="py-2 rounded-xl border border-green-600 bg-green-600 text-white text-[11px] font-bold">Grab</button>
+          <button type="button" onclick="applyThemePreset('indrive', true)" class="py-2 rounded-xl border border-lime-500 bg-lime-400 text-slate-900 text-[11px] font-bold">inDrive</button>
+          <button type="button" onclick="applyThemePreset('shopee', true)" class="py-2 rounded-xl border border-orange-500 bg-orange-500 text-white text-[11px] font-bold">Shopee</button>
+          <button type="button" onclick="applyThemePreset('lainnya', true)" class="py-2 rounded-xl border border-slate-500 bg-slate-500 text-white text-[11px] font-bold">Lainnya</button>
+        </div>
+        <p id="themeUnsavedNote" class="hidden text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5 text-center">
+          Pratinjau tema aktif — tekan <strong>Simpan Judul &amp; Tema</strong> agar perubahan tersimpan permanen.
+        </p>
+        <button type="button" onclick="saveBrandSettings()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 brand-accent-text font-bold text-xs">
+          Simpan Judul &amp; Tema
+        </button>
+      </div>
+
+      <!-- Default Tarif -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/70 p-4 space-y-3">
+        <h2 class="text-sm font-extrabold text-slate-900">Pengaturan Default Hitungan</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Komisi Bike (%)</label>
+            <input id="setDefaultPotongan" type="number" step="0.1" min="0" max="100" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Komisi Food (%)</label>
+            <input id="setDefaultPotonganFood" type="number" step="0.1" min="0" max="100" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Komisi Delivery (%)</label>
+            <input id="setDefaultPotonganDelivery" type="number" step="0.1" min="0" max="100" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Komisi Lainnya (%)</label>
+            <input id="setDefaultPotonganOther" type="number" step="0.1" min="0" max="100" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">PPN Default (%)</label>
+            <input id="setDefaultPpn" type="number" step="0.1" min="0" max="100" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Alokasi Servis (%)</label>
+            <input id="setDefaultServis" type="number" step="0.5" min="0" max="100" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Alokasi Pajak/Lain (%)</label>
+            <input id="setDefaultPajak" type="number" step="0.5" min="0" max="100" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Target Harian (Rp)</label>
+            <input id="setDailyTarget" type="number" min="0" step="10000" placeholder="0 = nonaktif" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold" />
+          </div>
+          <div class="col-span-2">
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Interval Ganti Oli (KM)</label>
+            <input id="setOilInterval" type="number" min="100" step="100" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold" />
+          </div>
+        </div>
+        <button type="button" onclick="saveDefaultSettings()" class="w-full py-2.5 rounded-xl brand-btn font-bold text-xs">
+          Simpan Pengaturan Default
+        </button>
+        <div class="border-t border-slate-200/80 pt-3 space-y-2.5">
+          <label class="flex items-center gap-2 cursor-pointer select-none">
+            <input id="setDefaultPpnActive" type="checkbox" onchange="toggleDefaultPpnInstant()" class="w-4 h-4 accent-sky-600 rounded" />
+            <span class="text-xs text-slate-700 font-medium">Aktifkan PPN secara default</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer select-none">
+            <input id="setDefaultPajakActive" type="checkbox" onchange="toggleDefaultPajakInstant()" class="w-4 h-4 accent-sky-600 rounded" />
+            <span class="text-xs text-slate-700 font-medium">Aktifkan alokasi Pajak / Biaya Lain secara default</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Sinkronisasi Online (Google Apps Script) -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/70 p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-extrabold text-slate-900">Sinkronisasi Online (Cloud)</h2>
+          <span id="cloudStatusBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500">Offline</span>
+        </div>
+        <div>
+          <label class="block text-[10px] font-semibold text-slate-500 mb-1">URL Web App Google Apps Script (/exec)</label>
+          <input id="cloudUrl" type="url" oninput="autoSaveCloudConfig()" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-semibold text-slate-500 mb-1">Token Rahasia (Opsional)</label>
+          <div class="relative">
+            <input id="cloudToken" type="password" oninput="autoSaveCloudConfig()" placeholder="Sesuai SECRET_TOKEN di Code.gs" class="w-full px-3 py-2 pr-9 rounded-xl border border-slate-200 text-xs" />
+            <button type="button" onclick="togglePasswordVisibility('cloudToken')" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 p-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <button type="button" onclick="saveCloudConfig()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">
+          Simpan Konfigurasi Cloud
+        </button>
+        <button type="button" onclick="copyCloudShareLink()" class="w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold text-xs">
+          Salin Link Auto-Isi (Untuk Ganti Browser/HP)
+        </button>
+        <label class="flex items-start gap-2 cursor-pointer select-none bg-indigo-50/70 border border-indigo-100 p-2.5 rounded-xl">
+          <input id="cloudAutoSync" type="checkbox" onchange="saveCloudConfig()" class="w-4 h-4 accent-indigo-600 rounded mt-0.5" />
+          <span class="text-[11px] text-slate-700 leading-snug">
+            <strong>Auto-Sync otomatis (jeda 5 detik)</strong> setelah simpan/edit/hapus. Dilengkapi cek konflik agar data lebih baru tidak tertimpa.
+          </span>
+        </label>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="btnCloudUpload" onclick="syncToCloud(false)" class="py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs">
+            Upload ke Cloud
+          </button>
+          <button type="button" id="btnCloudDownload" onclick="syncFromCloud()" class="py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs">
+            Download dari Cloud
+          </button>
+        </div>
+        <p id="cloudLastSync" class="text-[10px] text-slate-400 text-center">Belum pernah sinkronisasi online.</p>
+      </div>
+
+      <!-- Keamanan Akun -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/70 p-4 space-y-3">
+        <h2 class="text-sm font-extrabold text-slate-900">Keamanan Akun (ID, Password, PIN &amp; Auto-Lock)</h2>
+        <div class="space-y-2.5">
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">ID Driver</label>
+            <input id="authNewId" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Password Baru</label>
+            <input id="authNewPass" type="password" placeholder="Kosongkan jika tidak diubah" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">PIN Cadangan / Pemulihan</label>
+            <input id="authNewPin" type="password" placeholder="Kosongkan jika tidak diubah" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Kunci Otomatis Saat Meninggalkan Tab</label>
+            <select id="authAutoLockMinutes" onchange="saveAutoLockSetting()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold">
+              <option value="1">1 Menit</option>
+              <option value="5">5 Menit</option>
+              <option value="10">10 Menit</option>
+              <option value="30">30 Menit (Setengah Jam)</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" onclick="saveAuthSettings()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 brand-accent-text font-bold text-xs">
+          Simpan Perubahan Keamanan
+        </button>
+      </div>
+
+      <!-- Backup & Restore JSON + Panduan + Reset -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200/70 p-4 space-y-3">
+        <h2 class="text-sm font-extrabold text-slate-900">Backup Lokal (JSON) &amp; Panduan</h2>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="downloadBackupJSON()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">
+            Backup JSON
+          </button>
+          <label class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs text-center cursor-pointer">
+            Restore JSON
+            <input type="file" accept="application/json" onchange="handleRestoreJSON(event)" class="hidden" />
+          </label>
+        </div>
+        <button type="button" onclick="openGuideModal()" class="w-full py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 font-bold text-xs">
+          📖 Lihat Panduan Pengguna
+        </button>
+        <button type="button" onclick="confirmResetAll()" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs">
+          Reset Semua Data
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== NAVIGASI BAWAH ==================== -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200/80 shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
+    <div class="max-w-lg mx-auto grid grid-cols-4 py-2">
+      <button type="button" onclick="switchTab('catat')" id="nav-catat" class="tab-active flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-400 py-1">
+        <svg class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+        </svg>
+        Catat
+      </button>
+      <button type="button" onclick="switchTab('servis')" id="nav-servis" class="relative flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-400 py-1">
+        <span id="oilNavDot" class="hidden absolute top-0.5 right-6 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white"></span>
+        <svg class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        Biaya
+      </button>
+      <button type="button" onclick="switchTab('riwayat')" id="nav-riwayat" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-400 py-1">
+        <svg class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+        </svg>
+        Riwayat
+      </button>
+      <button type="button" onclick="switchTab('pengaturan')" id="nav-pengaturan" class="flex flex-col items-center gap-0.5 text-[10px] font-bold text-slate-400 py-1">
+        <svg class="w-5 h-5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+        </svg>
+        Pengaturan
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== SCRIPT ==================== -->
+  <script>
+    const KEY_INCOMES = 'dfp_incomes_v2';
+    const KEY_SERVICES = 'dfp_services_v2';
+    const KEY_SETTINGS = 'dfp_settings_v2';
+    const KEY_TARGETS = 'dfp_targets_v1';
+    const KEY_AUTH = 'dfp_auth_v2';
+    const KEY_CLOUD = 'dfp_cloud_v2';
+    const KEY_CURRENT_ODO = 'dfp_current_odo_v2';
+    const KEY_UPDATED_AT = 'dfp_updated_at_v2';
+    const KEY_DARK_MODE = 'dfp_dark_mode_v1';
+    const KEY_GUIDE_SEEN = 'dfp_guide_seen_v1';
+    const KEY_LAST_BACKUP = 'dfp_last_backup_v1';
+
+    const THEME_PRESETS = {
+      maxim:   { label: 'Maxim',   from: '#fbbf24', to: '#eab308', btn: '#f59e0b', btnHover: '#d97706', accent: '#facc15', text: '#0f172a', btnText: '#0f172a', tab: '#d97706' },
+      gojek:   { label: 'Gojek',   from: '#16a34a', to: '#15803d', btn: '#16a34a', btnHover: '#15803d', accent: '#4ade80', text: '#ffffff', btnText: '#ffffff', tab: '#16a34a' },
+      grab:    { label: 'Grab',    from: '#00b14f', to: '#059669', btn: '#00b14f', btnHover: '#047857', accent: '#34d399', text: '#ffffff', btnText: '#ffffff', tab: '#00b14f' },
+      indrive: { label: 'inDrive', from: '#a3e635', to: '#65a30d', btn: '#84cc16', btnHover: '#65a30d', accent: '#bef264', text: '#0f172a', btnText: '#0f172a', tab: '#65a30d' },
+      shopee:  { label: 'Shopee',  from: '#f97316', to: '#ea580c', btn: '#f97316', btnHover: '#ea580c', accent: '#fb923c', text: '#ffffff', btnText: '#ffffff', tab: '#ea580c' },
+      lainnya: { label: 'Driver',  from: '#64748b', to: '#475569', btn: '#64748b', btnHover: '#475569', accent: '#cbd5e1', text: '#ffffff', btnText: '#ffffff', tab: '#475569' }
+    };
+
+    const SERVICE_META = {
+      bike:     { label: 'Bike',     icon: '🛵', badge: 'bg-sky-100 text-sky-700' },
+      food:     { label: 'Food',     icon: '🍔', badge: 'bg-orange-100 text-orange-700' },
+      delivery: { label: 'Delivery', icon: '📦', badge: 'bg-purple-100 text-purple-700' },
+      other:    { label: 'Lainnya',  icon: '✨', badge: 'bg-teal-100 text-teal-700' }
+    };
+
+    let incomes = [];
+    let services = [];
+    let costTargets = [];
+    let settings = {
+      appTitle: 'Driver Finance Pro',
+      theme: 'maxim',
+      defaultPotongan: 8,
+      defaultPotonganFood: 20,
+      defaultPotonganDelivery: 15,
+      defaultPotonganOther: 10,
+      defaultPpn: 11,
+      defaultPpnActive: true,
+      defaultServis: 10,
+      defaultPajak: 0,
+      defaultPajakActive: false,
+      dailyTarget: 0,
+      oilInterval: 2000,
+      autoLockMinutes: 1
+    };
+    let auth = { id: 'driver', pass: '1234', pin: '0000' };
+    let cloudConfig = { url: '', token: '', lastSync: '', autoSync: false, lastSyncedRemoteAt: 0 };
+
+    const DEFAULT_CLOUD_URL = '';
+    const DEFAULT_CLOUD_TOKEN = '';
+
+    let currentOdo = 0;
+    let localUpdatedAt = 0;
+    let editingId = null;
+    let currentServiceType = 'bike';
+    let currentMode = 'kotor';
+    let activePeriod = 'all';
+    let failedAttempts = 0;
+    let lockUntil = 0;
+    let hiddenAt = null;
+    let toastTimer = null;
+    let confirmCallback = null;
+    let confirmRequiresPassword = false;
+    let isSyncing = false;
+    let autoSyncTimer = null;
+
+    function getTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+    function parseAngka(str) {
+      if (typeof str === 'number') return isNaN(str) ? 0 : Math.round(str);
+      const clean = String(str || '').replace(/[^\d]/g, '');
+      return clean ? parseInt(clean, 10) : 0;
+    }
+    function formatRibuan(num) {
+      return Math.round(Number(num) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+    function formatRupiah(num) {
+      const n = Math.round(Number(num) || 0);
+      return (n < 0 ? '-Rp ' : 'Rp ') + formatRibuan(Math.abs(n));
+    }
+    function formatInputRibuan(el) {
+      const val = parseAngka(el.value);
+      el.value = val > 0 ? formatRibuan(val) : '';
+    }
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+    function togglePasswordVisibility(inputId) {
+      const inp = document.getElementById(inputId);
+      if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    // ---------- HASHING RINGAN PASSWORD & PIN ----------
+    async function hashSecret(text) {
+      if (!text) return '';
+      if (window.crypto && crypto.subtle) {
+        const data = new TextEncoder().encode('dfp_salt_' + text);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(hashBuffer))
+          .map(b => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+      // Fallback ringan jika dibuka via file:// tanpa crypto.subtle
+      let h = 5381;
+      const s = 'dfp_salt_' + text;
+      for (let i = 0; i < s.length; i++) h = ((h << 5) + h) + s.charCodeAt(i);
+      return 'fb_' + (h >>> 0).toString(16);
+    }
+    async function verifySecret(input, stored) {
+      if (!stored) return false;
+      const hashed = await hashSecret(input);
+      return (hashed === stored) || (input === stored);
+    }
+
+    // ---------- DARK MODE ----------
+    function applyDarkMode(isDark) {
+      document.body.classList.toggle('dark', isDark);
+      document.getElementById('iconMoon').classList.toggle('hidden', isDark);
+      document.getElementById('iconSun').classList.toggle('hidden', !isDark);
+    }
+    function toggleDarkMode() {
+      const next = !document.body.classList.contains('dark');
+      applyDarkMode(next);
+      try { localStorage.setItem(KEY_DARK_MODE, next ? '1' : '0'); } catch (e) {}
+    }
+
+    // ---------- PANDUAN ----------
+    function openGuideModal() {
+      document.getElementById('guideModal').classList.remove('hidden');
+    }
+    function closeGuideModal() {
+      document.getElementById('guideModal').classList.add('hidden');
+      try { localStorage.setItem(KEY_GUIDE_SEEN, '1'); } catch (e) {}
+    }
+
+    // ---------- FALLBACK CLOUD ----------
+    function readCloudFallback() {
+      try {
+        if (!window.name || !window.name.startsWith('DFP_CLOUD:')) return null;
+        return JSON.parse(window.name.slice('DFP_CLOUD:'.length));
+      } catch (e) { return null; }
+    }
+    function writeCloudFallback(cfg) {
+      try {
+        window.name = 'DFP_CLOUD:' + JSON.stringify({
+          url: cfg.url || '', token: cfg.token || '', lastSync: cfg.lastSync || '',
+          autoSync: Boolean(cfg.autoSync), lastSyncedRemoteAt: Number(cfg.lastSyncedRemoteAt) || 0
+        });
+      } catch (e) {}
+    }
+    function applyCloudFromUrlParams() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const paramUrl = (params.get('cloud') || '').trim();
+        const paramToken = (params.get('token') || '').trim();
+        if (paramUrl && /^https:\/\/script\.google\.com\//.test(paramUrl)) {
+          cloudConfig.url = paramUrl;
+          if (paramToken) cloudConfig.token = paramToken;
+          try { localStorage.setItem(KEY_CLOUD, JSON.stringify(cloudConfig)); } catch (e) {}
+          writeCloudFallback(cloudConfig);
+          if (window.history && typeof window.history.replaceState === 'function') {
+            window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+          }
+        }
+      } catch (e) {}
+    }
+    function copyCloudShareLink() {
+      const url = document.getElementById('cloudUrl').value.trim() || cloudConfig.url;
+      const token = document.getElementById('cloudToken').value.trim() || cloudConfig.token;
+      if (!url || !/^https:\/\/script\.google\.com\//.test(url)) {
+        showToast('Simpan URL Web App script.google.com terlebih dahulu.');
+        return;
+      }
+      const qs = new URLSearchParams();
+      qs.set('cloud', url);
+      if (token) qs.set('token', token);
+      const shareUrl = `${window.location.origin + window.location.pathname}?${qs.toString()}`;
+      const ta = document.createElement('textarea');
+      ta.value = shareUrl;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Link Auto-Isi Cloud berhasil disalin!');
+      } catch (e) { showToast('Gagal menyalin link.'); }
+      document.body.removeChild(ta);
+    }
+
+    // ---------- TEMA & JUDUL ----------
+    function applyThemePreset(name, saveTemp = false) {
+      const t = THEME_PRESETS[name] || THEME_PRESETS.maxim;
+      const root = document.documentElement.style;
+      root.setProperty('--brand-from', t.from);
+      root.setProperty('--brand-to', t.to);
+      root.setProperty('--brand-btn', t.btn);
+      root.setProperty('--brand-btn-hover', t.btnHover);
+      root.setProperty('--brand-accent', t.accent);
+      root.setProperty('--brand-text', t.text);
+      root.setProperty('--brand-btn-text', t.btnText);
+      root.setProperty('--brand-tab', t.tab);
+      const metaTheme = document.getElementById('metaThemeColor');
+      if (metaTheme) metaTheme.setAttribute('content', t.from);
+      const badgeEl = document.getElementById('headerOperatorBadge');
+      if (badgeEl) badgeEl.textContent = t.label || 'Driver';
+      if (saveTemp) {
+        settings.theme = name;
+        const noteEl = document.getElementById('themeUnsavedNote');
+        if (noteEl) noteEl.classList.remove('hidden');
+      }
+    }
+    function applyBrandTitle() {
+      const title = (settings.appTitle || 'Driver Finance Pro').trim();
+      document.title = title;
+      const metaAppTitle = document.getElementById('metaAppTitle');
+      if (metaAppTitle) metaAppTitle.setAttribute('content', title);
+      document.getElementById('loginAppTitle').textContent = title;
+      document.getElementById('headerAppTitle').textContent = title;
+      document.getElementById('setAppTitle').value = title;
+    }
+    function saveBrandSettings() {
+      settings.appTitle = document.getElementById('setAppTitle').value.trim() || 'Driver Finance Pro';
+      localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings));
+      applyBrandTitle();
+      applyThemePreset(settings.theme, false);
+      const noteEl = document.getElementById('themeUnsavedNote');
+      if (noteEl) noteEl.classList.add('hidden');
+      localUpdatedAt = Date.now();
+      localStorage.setItem(KEY_UPDATED_AT, String(localUpdatedAt));
+      scheduleAutoSync();
+      showToast('Judul & tema aplikasi disimpan!');
+    }
+
+    // ---------- PENYIMPANAN ----------
+    function loadAllData() {
+      try {
+        incomes = JSON.parse(localStorage.getItem(KEY_INCOMES)) || [];
+        services = JSON.parse(localStorage.getItem(KEY_SERVICES)) || [];
+        costTargets = JSON.parse(localStorage.getItem(KEY_TARGETS)) || [];
+        const savedSettings = JSON.parse(localStorage.getItem(KEY_SETTINGS));
+        if (savedSettings && typeof savedSettings === 'object') settings = { ...settings, ...savedSettings };
+        const savedAuth = JSON.parse(localStorage.getItem(KEY_AUTH));
+        if (savedAuth && typeof savedAuth === 'object') {
+          auth = { id: savedAuth.id || 'driver', pass: savedAuth.pass || '1234', pin: savedAuth.pin || '0000' };
+        }
+        const savedCloud = JSON.parse(localStorage.getItem(KEY_CLOUD));
+        const fallbackCloud = readCloudFallback();
+        const mergedCloud = (savedCloud && typeof savedCloud === 'object' && savedCloud.url)
+          ? savedCloud : (fallbackCloud && typeof fallbackCloud === 'object' ? fallbackCloud : savedCloud);
+        if (mergedCloud && typeof mergedCloud === 'object') {
+          cloudConfig = {
+            url: mergedCloud.url || DEFAULT_CLOUD_URL || '',
+            token: mergedCloud.token || DEFAULT_CLOUD_TOKEN || '',
+            lastSync: mergedCloud.lastSync || '',
+            autoSync: Boolean(mergedCloud.autoSync),
+            lastSyncedRemoteAt: Number(mergedCloud.lastSyncedRemoteAt) || 0
+          };
+          writeCloudFallback(cloudConfig);
+        }
+        applyCloudFromUrlParams();
+        currentOdo = Number(localStorage.getItem(KEY_CURRENT_ODO)) || 0;
+        localUpdatedAt = Number(localStorage.getItem(KEY_UPDATED_AT)) || 0;
+      } catch (e) { incomes = []; services = []; }
+    }
+    function persistData(triggerSync = true) {
+      try {
+        localStorage.setItem(KEY_INCOMES, JSON.stringify(incomes));
+        localStorage.setItem(KEY_SERVICES, JSON.stringify(services));
+        localStorage.setItem(KEY_TARGETS, JSON.stringify(costTargets));
+        if (triggerSync) {
+          localUpdatedAt = Date.now();
+          localStorage.setItem(KEY_UPDATED_AT, String(localUpdatedAt));
+          scheduleAutoSync();
+        }
+      } catch (e) { showToast('Memori lokal penuh. Backup data ke Cloud/JSON.'); }
+    }
+    function scheduleAutoSync() {
+      clearTimeout(autoSyncTimer);
+      if (!cloudConfig.autoSync || !cloudConfig.url) return;
+      autoSyncTimer = setTimeout(() => syncToCloud(true), 5000);
+    }
+
+    // ---------- AUTO-SYNC SAAT KEMBALI ONLINE ----------
+    window.addEventListener('online', () => {
+      updateCloudUI();
+      if (typeof cloudConfig !== 'undefined' && cloudConfig.autoSync && typeof syncToCloud === 'function') {
+        syncToCloud(true);
+        if (typeof showToast === 'function') {
+          showToast('Koneksi kembali! Menyinkronkan data ke cloud...');
+        }
+      }
+    });
+    window.addEventListener('offline', () => {
+      updateCloudUI();
+    });
+
+    // ---------- AUTH ----------
+    async function handleLogin(event) {
+      if (event && typeof event.preventDefault === 'function') event.preventDefault();
+      const errEl = document.getElementById('loginError');
+      if (Date.now() < lockUntil) {
+        errEl.textContent = `Terlalu banyak percobaan salah. Tunggu ${Math.ceil((lockUntil - Date.now()) / 1000)} detik.`;
+        errEl.classList.remove('hidden');
+        return false;
+      }
+      const inputId = document.getElementById('loginId').value.trim();
+      const inputPass = document.getElementById('loginPass').value;
+      const passValid = await verifySecret(inputPass, auth.pass);
+      if (inputId === auth.id && passValid) {
+        failedAttempts = 0;
+        errEl.classList.add('hidden');
+        document.getElementById('loginOverlay').classList.add('hidden');
+        document.getElementById('loginPass').value = '';
+        hiddenAt = null;
+        const headerEl = document.querySelector('.app-header');
+        const mainEl = document.querySelector('main');
+        if (headerEl) { headerEl.classList.remove('tab-animate'); void headerEl.offsetWidth; headerEl.classList.add('tab-animate'); }
+        if (mainEl) { mainEl.classList.remove('tab-animate'); void mainEl.offsetWidth; mainEl.classList.add('tab-animate'); }
+        showToast('Selamat datang kembali!');
+      } else {
+        failedAttempts++;
+        if (failedAttempts >= 5) {
+          lockUntil = Date.now() + 30000;
+          failedAttempts = 0;
+          errEl.textContent = '5x salah. Login dikunci sementara selama 30 detik.';
+        } else {
+          errEl.textContent = 'ID atau Password salah. Silakan coba lagi.';
+        }
+        errEl.classList.remove('hidden');
+      }
+      return false;
+    }
+    function lockApp() {
+      if (cloudConfig.url || cloudConfig.token) {
+        try { localStorage.setItem(KEY_CLOUD, JSON.stringify(cloudConfig)); } catch (e) {}
+        writeCloudFallback(cloudConfig);
+      }
+      document.getElementById('loginOverlay').classList.remove('hidden');
+      document.getElementById('loginError').classList.add('hidden');
+    }
+    function openResetAuthModal() {
+      document.getElementById('resetAuthError').classList.add('hidden');
+      document.getElementById('resetPinInput').value = '';
+      document.getElementById('resetNewId').value = auth.id;
+      document.getElementById('resetNewPass').value = '';
+      document.getElementById('resetAuthModal').classList.remove('hidden');
+    }
+    function closeResetAuthModal() { document.getElementById('resetAuthModal').classList.add('hidden'); }
+    async function confirmResetAuth() {
+      const pin = document.getElementById('resetPinInput').value;
+      const newId = document.getElementById('resetNewId').value.trim();
+      const newPass = document.getElementById('resetNewPass').value;
+      const errEl = document.getElementById('resetAuthError');
+      const pinValid = await verifySecret(pin, auth.pin);
+      if (!pinValid) { errEl.textContent = 'PIN Cadangan salah!'; errEl.classList.remove('hidden'); return; }
+      if (!newId || newPass.length < 4) { errEl.textContent = 'ID tidak boleh kosong & Password minimal 4 karakter.'; errEl.classList.remove('hidden'); return; }
+      auth.id = newId;
+      auth.pass = await hashSecret(newPass);
+      localStorage.setItem(KEY_AUTH, JSON.stringify(auth));
+      document.getElementById('authNewId').value = auth.id;
+      closeResetAuthModal();
+      showToast('ID & Password berhasil diperbarui!');
+    }
+    function saveAutoLockSetting() {
+      const mins = parseInt(document.getElementById('authAutoLockMinutes').value, 10) || 1;
+      settings.autoLockMinutes = mins;
+      localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings));
+      showToast(`Auto-lock diatur ke ${mins} menit.`);
+    }
+    async function saveAuthSettings() {
+      const newId = document.getElementById('authNewId').value.trim();
+      const newPass = document.getElementById('authNewPass').value;
+      const newPin = document.getElementById('authNewPin').value;
+      if (!newId) { showToast('ID Driver tidak boleh kosong.'); return; }
+      auth.id = newId;
+      if (newPass) auth.pass = await hashSecret(newPass);
+      if (newPin) auth.pin = await hashSecret(newPin);
+      localStorage.setItem(KEY_AUTH, JSON.stringify(auth));
+      saveAutoLockSetting();
+      document.getElementById('authNewPass').value = '';
+      document.getElementById('authNewPin').value = '';
+      showToast('Pengaturan keamanan disimpan!');
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) hiddenAt = Date.now();
+      else if (hiddenAt) {
+        if (Date.now() - hiddenAt >= (Number(settings.autoLockMinutes) || 1) * 60000) lockApp();
+        hiddenAt = null;
+      }
+    });
+
+    // ---------- MODAL KONFIRMASI ----------
+    function openConfirmModal(title, message, onConfirm, requirePassword = false) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onConfirm;
+      confirmRequiresPassword = Boolean(requirePassword);
+      const pwWrap = document.getElementById('confirmPasswordWrap');
+      const pwInput = document.getElementById('confirmPasswordInput');
+      const pwErr = document.getElementById('confirmPasswordError');
+      if (pwWrap && pwInput && pwErr) {
+        pwWrap.classList.toggle('hidden', !confirmRequiresPassword);
+        pwInput.value = '';
+        pwErr.classList.add('hidden');
+        pwErr.textContent = '';
+      }
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      confirmCallback = null;
+      confirmRequiresPassword = false;
+    }
+    document.getElementById('confirmOkBtn').addEventListener('click', async () => {
+      if (confirmRequiresPassword) {
+        const entered = document.getElementById('confirmPasswordInput').value;
+        const pwErr = document.getElementById('confirmPasswordError');
+        const passValid = await verifySecret(entered, auth.pass);
+        if (!passValid) {
+          pwErr.textContent = 'Password salah. Reset dibatalkan.';
+          pwErr.classList.remove('hidden');
+          return;
+        }
+      }
+      const cb = confirmCallback; closeConfirmModal();
+      if (typeof cb === 'function') cb();
+    });
+
+    // ---------- NAVIGASI TAB ----------
+    function switchTab(name) {
+      ['catat', 'servis', 'riwayat', 'pengaturan'].forEach(t => {
+        const el = document.getElementById('tab-' + t);
+        const isActive = t === name;
+        el.classList.toggle('hidden', !isActive);
+        if (isActive) {
+          el.classList.remove('tab-animate');
+          void el.offsetWidth;
+          el.classList.add('tab-animate');
+        }
+        document.getElementById('nav-' + t).classList.toggle('tab-active', isActive);
+      });
+      if (name === 'riwayat') renderHistory();
+      if (name === 'servis') renderServices();
+    }
+
+    // ---------- TAB CATAT ----------
+    function setServiceType(type, applyDefaultKomisi = false) {
+      currentServiceType = SERVICE_META[type] ? type : 'bike';
+      const map = { bike: 'btnSvcBike', food: 'btnSvcFood', delivery: 'btnSvcDelivery', other: 'btnSvcOther' };
+      Object.keys(map).forEach(k => {
+        const el = document.getElementById(map[k]);
+        if (!el) return;
+        const active = k === currentServiceType;
+        el.classList.toggle('svc-btn-active', active);
+        el.classList.toggle('bg-white', !active);
+        el.classList.toggle('text-slate-600', !active);
+      });
+      if (applyDefaultKomisi) {
+        const defMap = {
+          bike: settings.defaultPotongan,
+          food: settings.defaultPotonganFood,
+          delivery: settings.defaultPotonganDelivery,
+          other: settings.defaultPotonganOther
+        };
+        document.getElementById('inputPersenPotongan').value = defMap[currentServiceType] ?? 8;
+      }
+      updateLiveCalc();
+    }
+
+    function setIncomeMode(mode) {
+      currentMode = mode === 'bersih' ? 'bersih' : 'kotor';
+      const btnKotor = document.getElementById('btnModeKotor');
+      const btnBersih = document.getElementById('btnModeBersih');
+      const wrapPot = document.getElementById('wrapPotonganKotor');
+      const lblNom = document.getElementById('lblNominalUtama');
+
+      if (currentMode === 'kotor') {
+        btnKotor.className = 'py-2 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-sm transition';
+        btnBersih.className = 'py-2 rounded-xl text-xs font-bold text-slate-600 transition';
+        wrapPot.classList.remove('hidden');
+        lblNom.textContent = 'Pendapatan Kotor (Rp)';
+      } else {
+        btnBersih.className = 'py-2 rounded-xl text-xs font-bold bg-white text-slate-900 shadow-sm transition';
+        btnKotor.className = 'py-2 rounded-xl text-xs font-bold text-slate-600 transition';
+        wrapPot.classList.add('hidden');
+        lblNom.textContent = 'Pendapatan Bersih (Rp)';
+      }
+      updateLiveCalc();
+    }
+
+    function calculateCurrentValues() {
+      const nominal = parseAngka(document.getElementById('inputNominal').value);
+      const persenPot = Math.max(0, Math.min(100, parseFloat(document.getElementById('inputPersenPotongan').value) || 0));
+      const persenPpn = Math.max(0, Math.min(100, parseFloat(document.getElementById('inputPersenPpn').value) || 0));
+      const ppnActive = document.getElementById('chkPpnActive').checked;
+      const persenSrv = Math.max(0, Math.min(100, parseFloat(document.getElementById('inputPersenServis').value) || 0));
+      const pajakActive = document.getElementById('chkPajakActive').checked;
+      const persenPajak = pajakActive ? Math.max(0, Math.min(100, parseFloat(document.getElementById('inputPersenPajak').value) || 0)) : 0;
+      const bensin = parseAngka(document.getElementById('inputBensin').value);
+      const lainnya = parseAngka(document.getElementById('inputLainnya').value);
+
+      let kotor = nominal, potongan8 = 0, ppn11 = 0, baseAlokasi = nominal;
+      if (currentMode === 'kotor') {
+        potongan8 = Math.round(nominal * (persenPot / 100));
+        ppn11 = ppnActive ? Math.round(potongan8 * (persenPpn / 100)) : 0;
+        baseAlokasi = Math.max(0, nominal - potongan8 - ppn11);
+      }
+      const alokasiServis = Math.round(baseAlokasi * (persenSrv / 100));
+      const alokasiPajak = pajakActive ? Math.round(baseAlokasi * (persenPajak / 100)) : 0;
+      const labaBersih = baseAlokasi - alokasiServis - alokasiPajak - bensin - lainnya;
+
+      return {
+        kotor, potongan8, ppn11, ppnActive, persenPot, persenPpn,
+        persenSrv, alokasiServis, pajakActive, persenPajak, alokasiPajak,
+        bensin, lainnya, labaBersih
+      };
+    }
+
+    function updateLiveCalc() {
+      const c = calculateCurrentValues();
+
+      // Aktifkan / nonaktifkan input PPN & Pajak sesuai centang
+      const inpPpn = document.getElementById('inputPersenPpn');
+      if (inpPpn) inpPpn.disabled = !c.ppnActive;
+      const inpPajak = document.getElementById('inputPersenPajak');
+      if (inpPajak) inpPajak.disabled = !c.pajakActive;
+
+      document.getElementById('lblPersenPot').textContent = c.persenPot;
+      document.getElementById('lblPersenPpn').textContent = c.ppnActive ? c.persenPpn : 0;
+      document.getElementById('lblPersenServis').textContent = c.persenSrv;
+      document.getElementById('lblPersenPajak').textContent = c.pajakActive ? c.persenPajak : 0;
+
+      document.getElementById('calcPotongan').textContent = c.potongan8 > 0 ? '-' + formatRupiah(c.potongan8) : 'Rp 0';
+      document.getElementById('calcPpn').textContent = c.ppn11 > 0 ? '-' + formatRupiah(c.ppn11) : 'Rp 0';
+      document.getElementById('calcServis').textContent = c.alokasiServis > 0 ? '-' + formatRupiah(c.alokasiServis) : 'Rp 0';
+
+      const rowPajakLbl = document.getElementById('rowCalcPajakLbl');
+      const calcPajakEl = document.getElementById('calcPajak');
+      if (rowPajakLbl && calcPajakEl) {
+        rowPajakLbl.classList.toggle('hidden', !c.pajakActive);
+        calcPajakEl.classList.toggle('hidden', !c.pajakActive);
+        calcPajakEl.textContent = c.alokasiPajak > 0 ? '-' + formatRupiah(c.alokasiPajak) : 'Rp 0';
+      }
+
+      const totalPengeluaran = c.bensin + c.lainnya;
+      document.getElementById('calcPengeluaran').textContent = totalPengeluaran > 0 ? '-' + formatRupiah(totalPengeluaran) : 'Rp 0';
+      document.getElementById('calcLaba').textContent = formatRupiah(c.labaBersih);
+    }
+
+    function resetIncomeForm() {
+      editingId = null;
+      document.getElementById('formIncomeTitle').textContent = 'Catat Pendapatan Harian';
+      document.getElementById('editBadge').classList.add('hidden');
+      document.getElementById('btnCancelEdit').classList.add('hidden');
+      document.getElementById('btnSaveIncome').textContent = 'Simpan Catatan';
+      document.getElementById('inputTanggal').value = getTodayISO();
+      document.getElementById('inputNominal').value = '';
+      document.getElementById('inputPersenPpn').value = settings.defaultPpn ?? 11;
+      document.getElementById('chkPpnActive').checked = Boolean(settings.defaultPpnActive);
+      document.getElementById('inputPersenServis').value = settings.defaultServis ?? 10;
+      document.getElementById('chkPajakActive').checked = Boolean(settings.defaultPajakActive);
+      document.getElementById('inputPersenPajak').value = settings.defaultPajak ?? 0;
+      document.getElementById('inputBensin').value = '';
+      document.getElementById('inputLainnya').value = '';
+      document.getElementById('inputCatatan').value = '';
+      setIncomeMode('kotor');
+      setServiceType('bike', true);
+    }
+
+    function saveIncome() {
+      const date = document.getElementById('inputTanggal').value || getTodayISO();
+      const nominal = parseAngka(document.getElementById('inputNominal').value);
+      if (nominal <= 0) { showToast('Masukkan nominal pendapatan terlebih dahulu.'); return; }
+      const c = calculateCurrentValues();
+      const record = {
+        id: editingId || ('inc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+        date,
+        serviceType: currentServiceType,
+        mode: currentMode,
+        kotor: c.kotor,
+        persenPot: c.persenPot,
+        potongan8: c.potongan8,
+        ppnActive: c.ppnActive,
+        persenPpn: c.persenPpn,
+        ppn11: c.ppn11,
+        persenSrv: c.persenSrv,
+        alokasiServis: c.alokasiServis,
+        pajakActive: c.pajakActive,
+        persenPajak: c.persenPajak,
+        alokasiPajak: c.alokasiPajak,
+        bensin: c.bensin,
+        lainnya: c.lainnya,
+        kategoriLainnya: document.getElementById('inputKategoriLainnya').value,
+        labaBersih: c.labaBersih,
+        note: document.getElementById('inputCatatan').value.trim()
+      };
+      if (editingId) {
+        const idx = incomes.findIndex(x => x.id === editingId);
+        if (idx >= 0) incomes[idx] = record;
+        showToast('Catatan berhasil diperbarui!');
+      } else {
+        incomes.push(record);
+        showToast('Catatan pendapatan disimpan!');
+      }
+      persistData(true);
+      resetIncomeForm();
+      updateHeaderSaldo();
+      renderHistory();
+    }
+
+    function editIncome(id) {
+      const r = incomes.find(x => x.id === id);
+      if (!r) return;
+      editingId = r.id;
+      document.getElementById('formIncomeTitle').textContent = 'Edit Catatan Pendapatan';
+      document.getElementById('editBadge').classList.remove('hidden');
+      document.getElementById('btnCancelEdit').classList.remove('hidden');
+      document.getElementById('btnSaveIncome').textContent = 'Simpan Perubahan';
+      document.getElementById('inputTanggal').value = r.date || getTodayISO();
+      document.getElementById('inputNominal').value = r.kotor > 0 ? formatRibuan(r.kotor) : '';
+      document.getElementById('inputPersenPotongan').value = r.persenPot ?? settings.defaultPotongan;
+      document.getElementById('inputPersenPpn').value = r.persenPpn ?? settings.defaultPpn;
+      document.getElementById('chkPpnActive').checked = Boolean(r.ppnActive);
+      document.getElementById('inputPersenServis').value = r.persenSrv ?? settings.defaultServis;
+      document.getElementById('chkPajakActive').checked = Boolean(r.pajakActive || r.alokasiPajak > 0);
+      document.getElementById('inputPersenPajak').value = r.persenPajak ?? settings.defaultPajak ?? 0;
+      document.getElementById('inputBensin').value = r.bensin > 0 ? formatRibuan(r.bensin) : '';
+      document.getElementById('inputLainnya').value = r.lainnya > 0 ? formatRibuan(r.lainnya) : '';
+      document.getElementById('inputKategoriLainnya').value = r.kategoriLainnya || 'Makan/Minum';
+      document.getElementById('inputCatatan').value = r.note || '';
+      setIncomeMode(r.mode || 'kotor');
+      setServiceType(r.serviceType || 'bike', false);
+      switchTab('catat');
+    }
+
+    function deleteIncome(id) {
+      openConfirmModal('Hapus Catatan?', 'Catatan pendapatan ini akan dihapus permanen.', () => {
+        incomes = incomes.filter(x => x.id !== id);
+        persistData(true);
+        updateHeaderSaldo();
+        renderHistory();
+        showToast('Catatan dihapus.');
+      });
+    }
+
+    // ---------- HEADER & SERVIS ----------
+    function updateHeaderSaldo() {
+      let totalBersih = 0, totalAlokasiServis = 0, todayBersih = 0;
+      const today = getTodayISO();
+      incomes.forEach(r => {
+        totalBersih += Number(r.labaBersih) || 0;
+        totalAlokasiServis += Number(r.alokasiServis) || 0;
+        if (r.date === today) todayBersih += Number(r.labaBersih) || 0;
+      });
+      let totalBiayaServis = 0;
+      services.forEach(s => { totalBiayaServis += Number(s.cost) || 0; });
+      document.getElementById('headerSaldoBersih').textContent = formatRupiah(totalBersih);
+      document.getElementById('headerSaldoServis').textContent = formatRupiah(totalAlokasiServis - totalBiayaServis);
+
+      const target = Number(settings.dailyTarget) || 0;
+      const wrap = document.getElementById('dailyTargetWrap');
+      if (wrap) {
+        if (target > 0) {
+          wrap.classList.remove('hidden');
+          const pct = Math.max(0, Math.min(100, Math.round((todayBersih / target) * 100)));
+          document.getElementById('dailyTargetLabel').textContent = `${pct}% (${formatRupiah(todayBersih)} / ${formatRupiah(target)})`;
+          document.getElementById('dailyTargetBar').style.width = pct + '%';
+        } else {
+          wrap.classList.add('hidden');
+        }
+      }
+    }
+
+    function saveCurrentOdo() {
+      currentOdo = Math.max(0, parseInt(document.getElementById('inputCurrentOdo').value, 10) || 0);
+      localStorage.setItem(KEY_CURRENT_ODO, String(currentOdo));
+      localUpdatedAt = Date.now();
+      localStorage.setItem(KEY_UPDATED_AT, String(localUpdatedAt));
+      scheduleAutoSync();
+      renderServices();
+    }
+
+    function saveService() {
+      const date = document.getElementById('srvDate').value || getTodayISO();
+      const cost = parseAngka(document.getElementById('srvCost').value);
+      const type = document.getElementById('srvType').value.trim() || 'Servis Rutin';
+      const odo = parseInt(document.getElementById('srvOdo').value, 10) || 0;
+      const isOil = document.getElementById('srvIsOil').checked;
+      if (cost <= 0 && odo <= 0) { showToast('Isi biaya atau KM odometer terlebih dahulu.'); return; }
+      services.push({ id: 'srv_' + Date.now(), date, cost, type, odo, isOil });
+      if (odo > currentOdo) {
+        currentOdo = odo;
+        localStorage.setItem(KEY_CURRENT_ODO, String(currentOdo));
+        document.getElementById('inputCurrentOdo').value = currentOdo;
+      }
+      document.getElementById('srvCost').value = '';
+      document.getElementById('srvType').value = '';
+      document.getElementById('srvOdo').value = '';
+      persistData(true);
+      updateHeaderSaldo();
+      renderServices();
+      showToast('Riwayat servis disimpan!');
+    }
+
+    function deleteService(id) {
+      openConfirmModal('Hapus Riwayat Servis?', 'Catatan servis ini akan dihapus.', () => {
+        services = services.filter(s => s.id !== id);
+        persistData(true);
+        updateHeaderSaldo();
+        renderServices();
+        showToast('Riwayat servis dihapus.');
+      });
+    }
+
+    function renderServices() {
+      const oilList = services.filter(s => s.isOil && s.odo > 0).sort((a, b) => b.odo - a.odo);
+      const lastOil = oilList[0];
+      const badge = document.getElementById('oilStatusBadge');
+      const nextEl = document.getElementById('nextOilKm');
+      const textEl = document.getElementById('oilReminderText');
+      const navDot = document.getElementById('oilNavDot');
+
+      if (!lastOil) {
+        badge.textContent = 'Belum Ada Data';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600';
+        nextEl.textContent = '-';
+        textEl.textContent = 'Catat penggantian oli beserta KM odometer untuk mengaktifkan pengingat.';
+        if (navDot) navDot.classList.add('hidden');
+      } else {
+        const interval = Number(settings.oilInterval) || 2000;
+        const nextKm = lastOil.odo + interval;
+        nextEl.textContent = formatRibuan(nextKm) + ' km';
+        const sisa = currentOdo > 0 ? nextKm - currentOdo : null;
+        if (sisa === null) {
+          badge.textContent = 'Aktif';
+          badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-700';
+          textEl.textContent = `Oli terakhir diganti di ${formatRibuan(lastOil.odo)} km. Isi KM Saat Ini untuk hitung sisa jarak.`;
+          if (navDot) navDot.classList.add('hidden');
+        } else if (sisa <= 0) {
+          badge.textContent = 'Waktunya Ganti!';
+          badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700';
+          textEl.textContent = `Sudah lewat ${formatRibuan(Math.abs(sisa))} km dari jadwal ganti oli.`;
+          if (navDot) navDot.classList.remove('hidden');
+        } else if (sisa <= 300) {
+          badge.textContent = 'Segera Ganti';
+          badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800';
+          textEl.textContent = `Sisa ${formatRibuan(sisa)} km lagi menuju jadwal ganti oli berikutnya.`;
+          if (navDot) navDot.classList.remove('hidden');
+        } else {
+          badge.textContent = 'Aman';
+          badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700';
+          textEl.textContent = `Masih aman, sisa ${formatRibuan(sisa)} km lagi menuju ganti oli berikutnya.`;
+          if (navDot) navDot.classList.add('hidden');
+        }
+      }
+
+      const listEl = document.getElementById('serviceList');
+      const sorted = [...services].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      if (!sorted.length) {
+        listEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">Belum ada riwayat servis.</p>';
+      } else {
+        listEl.innerHTML = sorted.map(s => `
+          <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-100 rounded-2xl p-3">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(s.type)} ${s.isOil ? '🛢️' : ''}</p>
+              <p class="text-[10px] text-slate-500">${escapeHtml(s.date)}${s.odo ? ' • ' + formatRibuan(s.odo) + ' km' : ''}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs font-extrabold text-rose-600">${formatRupiah(s.cost)}</span>
+              <button type="button" onclick="deleteService('${escapeHtml(s.id)}')" class="text-slate-400 hover:text-rose-600 text-xs font-bold px-2 py-1 rounded-md">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      renderCostTargets();
+    }
+
+    // ---------- TARGET PAJAK & BIAYA LAIN ----------
+    function getPajakPoolSaldo() {
+      let totalIn = 0;
+      incomes.forEach(r => { totalIn += Number(r.alokasiPajak) || 0; });
+      let totalUsed = 0;
+      costTargets.forEach(t => { if (t.paid) totalUsed += Number(t.amount) || 0; });
+      return Math.max(0, totalIn - totalUsed);
+    }
+
+    function saveCostTarget() {
+      const name = document.getElementById('tgtName').value.trim();
+      const amount = parseAngka(document.getElementById('tgtAmount').value);
+      const due = document.getElementById('tgtDue').value || '';
+      if (!name || amount <= 0) {
+        showToast('Isi nama target dan nominal terlebih dahulu.');
+        return;
+      }
+      costTargets.push({
+        id: 'tgt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        name,
+        amount,
+        due,
+        paid: false
+      });
+      document.getElementById('tgtName').value = '';
+      document.getElementById('tgtAmount').value = '';
+      document.getElementById('tgtDue').value = '';
+      persistData(true);
+      renderCostTargets();
+      showToast('Target biaya ditambahkan!');
+    }
+
+    function payCostTarget(id) {
+      const t = costTargets.find(x => x.id === id);
+      if (!t) return;
+      const saldo = getPajakPoolSaldo();
+      const extraNote = saldo < t.amount
+        ? ` ⚠️ Perhatian: Saldo tabungan pajak (${formatRupiah(saldo)}) saat ini kurang ${formatRupiah(t.amount - saldo)} dari target.`
+        : '';
+      openConfirmModal(
+        'Tandai Target Terbayar?',
+        `Target "${t.name}" sebesar ${formatRupiah(t.amount)} akan ditandai lunas dan memotong saldo tabungan pajak.${extraNote}`,
+        () => {
+          t.paid = true;
+          t.paidAt = getTodayISO();
+          persistData(true);
+          renderCostTargets();
+          showToast('Target ditandai lunas!');
+        }
+      );
+    }
+
+    function deleteCostTarget(id) {
+      openConfirmModal('Hapus Target?', 'Target biaya ini akan dihapus dari daftar.', () => {
+        costTargets = costTargets.filter(x => x.id !== id);
+        persistData(true);
+        renderCostTargets();
+        showToast('Target dihapus.');
+      });
+    }
+
+    function renderCostTargets() {
+      const poolEl = document.getElementById('pajakPoolSaldo');
+      const listEl = document.getElementById('costTargetList');
+      if (!poolEl || !listEl) return;
+
+      const saldo = getPajakPoolSaldo();
+      poolEl.textContent = 'Saldo: ' + formatRupiah(saldo);
+
+      if (!costTargets.length) {
+        listEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-3">Belum ada target pajak atau biaya lain.</p>';
+        return;
+      }
+
+      const today = getTodayISO();
+      listEl.innerHTML = costTargets.map(t => {
+        const pct = t.paid ? 100 : Math.max(0, Math.min(100, Math.round((saldo / Math.max(1, t.amount)) * 100)));
+        const isOverdue = !t.paid && t.due && t.due < today;
+        return `
+          <div class="bg-slate-50 border ${isOverdue ? 'border-rose-300' : 'border-slate-200/70'} rounded-2xl p-3 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(t.name)} ${t.paid ? '✅' : ''}</p>
+                <p class="text-[10px] text-slate-500">
+                  Target: ${formatRupiah(t.amount)}${t.due ? ' • Tempo: ' + escapeHtml(t.due) : ''}
+                  ${isOverdue ? '<span class="text-rose-600 font-bold"> • Lewat Tempo!</span>' : ''}
+                </p>
+              </div>
+              <button type="button" onclick="deleteCostTarget('${escapeHtml(t.id)}')" class="text-slate-400 hover:text-rose-600 text-xs font-bold px-2 py-1 rounded-md">✕</button>
+            </div>
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full ${t.paid ? 'bg-emerald-500' : 'bg-sky-500'} rounded-full transition-all" style="width:${pct}%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="font-bold ${t.paid ? 'text-emerald-700' : 'text-sky-700'}">${t.paid ? 'Lunas' : pct + '% terkumpul'}</span>
+              ${!t.paid ? `<button type="button" onclick="payCostTarget('${escapeHtml(t.id)}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">Tandai Lunas</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ---------- RIWAYAT ----------
+    function updateBackupReminderUI() {
+      const banner = document.getElementById('backupReminderBanner');
+      if (!banner) return;
+      const last = Number(localStorage.getItem(KEY_LAST_BACKUP) || 0);
+      const sevenDays = 7 * 24 * 60 * 60 * 1000;
+      banner.classList.toggle('hidden', incomes.length === 0 || (last > 0 && (Date.now() - last) < sevenDays));
+    }
+
+    function setPeriodFilter(period) {
+      activePeriod = period;
+      ['all', 'today', 'month', 'week', 'range'].forEach(p => {
+        const btn = document.getElementById('flt-' + p);
+        if (!btn) return;
+        const active = p === period;
+        btn.className = active
+          ? 'py-1.5 rounded-xl text-[10px] font-bold bg-white shadow-sm text-slate-900'
+          : 'py-1.5 rounded-xl text-[10px] font-bold text-slate-500';
+      });
+      document.getElementById('dateRangeBox').classList.toggle('hidden', period !== 'range');
+      renderHistory();
+    }
+
+    function getFilteredIncomes() {
+      const today = getTodayISO();
+      const monthPrefix = today.slice(0, 7);
+      const weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate() - 6);
+      const weekStr = `${weekAgo.getFullYear()}-${String(weekAgo.getMonth() + 1).padStart(2, '0')}-${String(weekAgo.getDate()).padStart(2, '0')}`;
+      const start = document.getElementById('rangeStart').value;
+      const end = document.getElementById('rangeEnd').value;
+
+      return incomes.filter(r => {
+        if (activePeriod === 'today') return r.date === today;
+        if (activePeriod === 'month') return (r.date || '').startsWith(monthPrefix);
+        if (activePeriod === 'week') return (r.date || '') >= weekStr && (r.date || '') <= today;
+        if (activePeriod === 'range') {
+          if (start && r.date < start) return false;
+          if (end && r.date > end) return false;
+          return true;
+        }
+        return true;
+      }).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.id || '').localeCompare(a.id || ''));
+    }
+
+    function confirmDeleteRange() {
+      const start = document.getElementById('rangeStart').value;
+      const end = document.getElementById('rangeEnd').value;
+      if (!start && !end) { showToast('Pilih tanggal awal atau akhir terlebih dahulu.'); return; }
+      openConfirmModal('Hapus Data Rentang?', 'Semua catatan pada rentang tanggal ini akan dihapus permanen.', () => {
+        incomes = incomes.filter(r => {
+          const inStart = !start || r.date >= start;
+          const inEnd = !end || r.date <= end;
+          return !(inStart && inEnd);
+        });
+        persistData(true); updateHeaderSaldo(); renderHistory();
+        showToast('Data pada rentang tanggal dihapus.');
+      });
+    }
+
+    function renderHistory() {
+      updateBackupReminderUI();
+      const list = getFilteredIncomes();
+      let sumKotor = 0, sumPot = 0, sumPpn = 0, sumSrv = 0, sumPajak = 0, sumLaba = 0;
+      const byService = { bike: 0, food: 0, delivery: 0, other: 0 };
+
+      list.forEach(r => {
+        sumKotor += r.kotor || 0;
+        sumPot += r.potongan8 || 0;
+        sumPpn += r.ppn11 || 0;
+        sumSrv += r.alokasiServis || 0;
+        sumPajak += r.alokasiPajak || 0;
+        sumLaba += r.labaBersih || 0;
+        const key = SERVICE_META[r.serviceType] ? r.serviceType : 'bike';
+        byService[key] += r.labaBersih || 0;
+      });
+
+      document.getElementById('rekapKotor').textContent = formatRupiah(sumKotor);
+      document.getElementById('rekapPotongan').textContent = formatRupiah(sumPot + sumPpn);
+      document.getElementById('rekapServis').textContent = formatRupiah(sumSrv);
+      document.getElementById('rekapLaba').textContent = formatRupiah(sumLaba);
+
+      const rekapPajakRow = document.getElementById('rekapPajakRow');
+      const rekapPajakEl = document.getElementById('rekapPajak');
+      if (rekapPajakRow && rekapPajakEl) {
+        rekapPajakEl.textContent = formatRupiah(sumPajak);
+        rekapPajakRow.classList.toggle('hidden', sumPajak <= 0);
+      }
+
+      document.getElementById('rekapSvcBike').textContent = formatRupiah(byService.bike);
+      document.getElementById('rekapSvcFood').textContent = formatRupiah(byService.food);
+      document.getElementById('rekapSvcDelivery').textContent = formatRupiah(byService.delivery);
+      document.getElementById('rekapSvcOther').textContent = formatRupiah(byService.other);
+
+      const container = document.getElementById('historyList');
+      if (!list.length) {
+        container.innerHTML = '<div class="bg-white rounded-3xl p-6 text-center text-xs text-slate-400 border border-slate-200/70">Belum ada catatan pada periode ini.</div>';
+        return;
+      }
+
+      const groups = {};
+      list.forEach(r => {
+        const d = r.date || 'Tanpa Tanggal';
+        if (!groups[d]) groups[d] = [];
+        groups[d].push(r);
+      });
+
+      container.innerHTML = Object.keys(groups).sort((a, b) => b.localeCompare(a)).map(dateKey => {
+        const items = groups[dateKey];
+        const subLaba = items.reduce((acc, x) => acc + (x.labaBersih || 0), 0);
+        const cards = items.map(r => {
+          const meta = SERVICE_META[r.serviceType] || SERVICE_META.bike;
+          const pajakTxt = r.alokasiPajak > 0 ? ` • Pajak: ${formatRupiah(r.alokasiPajak)}` : '';
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200/70 p-3 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${meta.badge}">${meta.icon} ${meta.label}</span>
+                  <span class="text-[11px] font-bold text-slate-800">Kotor: ${formatRupiah(r.kotor)}</span>
+                </div>
+                <span class="text-xs font-extrabold text-emerald-600 shrink-0">${formatRupiah(r.labaBersih)}</span>
+              </div>
+              <p class="text-[10px] text-slate-500">
+                Pot: ${formatRupiah((r.potongan8 || 0) + (r.ppn11 || 0))} • Servis: ${formatRupiah(r.alokasiServis || 0)}${pajakTxt}
+              </p>
+              ${r.note ? `<p class="text-[10px] italic text-slate-500">"${escapeHtml(r.note)}"</p>` : ''}
+              <div class="flex justify-end gap-2 pt-1">
+                <button type="button" onclick="editIncome('${escapeHtml(r.id)}')" class="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-sky-50 text-sky-700 hover:bg-sky-100">Edit</button>
+                <button type="button" onclick="deleteIncome('${escapeHtml(r.id)}')" class="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-rose-50 text-rose-700 hover:bg-rose-100">Hapus</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        return `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between px-2">
+              <span class="text-[11px] font-extrabold text-slate-600">${escapeHtml(dateKey)} (${items.length})</span>
+              <span class="text-[11px] font-extrabold text-emerald-600">Subtotal: ${formatRupiah(subLaba)}</span>
+            </div>
+            <div class="space-y-2">${cards}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportCSV() {
+      const list = getFilteredIncomes();
+      let csv = 'Tanggal,Layanan,Tipe,Kotor (Rp),Potongan Komisi (Rp),PPN (%),PPN (Rp),Alokasi Servis (Rp),Alokasi Pajak/Lain (Rp),Bensin (Rp),Lainnya (Rp),Kategori Lainnya,Laba Bersih (Rp),Catatan\n';
+      list.forEach(r => {
+        const meta = SERVICE_META[r.serviceType] || SERVICE_META.bike;
+        const note = '"' + String(r.note || '').replace(/"/g, '""') + '"';
+        const kat = '"' + String(r.kategoriLainnya || '').replace(/"/g, '""') + '"';
+        csv += `${r.date},${meta.label},${r.mode || 'kotor'},${r.kotor || 0},${r.potongan8 || 0},${r.ppnActive ? (r.persenPpn || 0) : 0},${r.ppn11 || 0},${r.alokasiServis || 0},${r.alokasiPajak || 0},${r.bensin || 0},${r.lainnya || 0},${kat},${r.labaBersih || 0},${note}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `rekap-driver-${getTodayISO()}.csv`; a.click();
+      URL.revokeObjectURL(url);
+      showToast('File CSV diunduh!');
+    }
+    function copyWhatsAppSummary() {
+      const list = getFilteredIncomes();
+      let k = 0, p = 0, ppn = 0, srv = 0, pjk = 0, b = 0, l = 0, bersih = 0;
+      list.forEach(r => {
+        k += r.kotor || 0; p += r.potongan8 || 0; ppn += r.ppn11 || 0;
+        srv += r.alokasiServis || 0; pjk += r.alokasiPajak || 0; b += r.bensin || 0; l += r.lainnya || 0;
+        bersih += r.labaBersih || 0;
+      });
+      const text = `*Rekap ${settings.appTitle || 'Driver Finance Pro'}*\nJumlah Catatan: ${list.length}\nKotor: ${formatRupiah(k)}\nKomisi: ${formatRupiah(p)}\nPPN: ${formatRupiah(ppn)}\nAlokasi Servis: ${formatRupiah(srv)}${pjk > 0 ? `\nAlokasi Pajak/Lain: ${formatRupiah(pjk)}` : ''}\nBensin: ${formatRupiah(b)}\nLainnya: ${formatRupiah(l)}\n*Laba Bersih: ${formatRupiah(bersih)}*`;
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('Ringkasan disalin untuk WhatsApp!'); }
+      catch (e) { showToast('Gagal menyalin ringkasan.'); }
+      document.body.removeChild(ta);
+    }
+
+    // ---------- PENGATURAN & CLOUD ----------
+    function toggleDefaultPpnInstant() {
+      settings.defaultPpnActive = document.getElementById('setDefaultPpnActive').checked;
+      if (settings.defaultPpnActive && (!settings.defaultPpn || settings.defaultPpn <= 0)) {
+        settings.defaultPpn = 11;
+        document.getElementById('setDefaultPpn').value = 11;
+      }
+      localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings));
+      localUpdatedAt = Date.now();
+      localStorage.setItem(KEY_UPDATED_AT, String(localUpdatedAt));
+      scheduleAutoSync();
+      if (!editingId) resetIncomeForm();
+      showToast(settings.defaultPpnActive ? 'PPN default diaktifkan!' : 'PPN default dimatikan.');
+    }
+    function toggleDefaultPajakInstant() {
+      settings.defaultPajakActive = document.getElementById('setDefaultPajakActive').checked;
+      if (settings.defaultPajakActive && (!settings.defaultPajak || settings.defaultPajak <= 0)) {
+        settings.defaultPajak = 5;
+        document.getElementById('setDefaultPajak').value = 5;
+      }
+      localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings));
+      localUpdatedAt = Date.now();
+      localStorage.setItem(KEY_UPDATED_AT, String(localUpdatedAt));
+      scheduleAutoSync();
+      if (!editingId) resetIncomeForm();
+      showToast(settings.defaultPajakActive ? 'Alokasi Pajak/Lain diaktifkan!' : 'Alokasi Pajak/Lain dimatikan.');
+    }
+    function saveDefaultSettings() {
+      const clampPct = (val, fallback) => { const n = parseFloat(val); return isNaN(n) ? fallback : Math.max(0, Math.min(100, n)); };
+      settings.defaultPotongan = clampPct(document.getElementById('setDefaultPotongan').value, 8);
+      settings.defaultPotonganFood = clampPct(document.getElementById('setDefaultPotonganFood').value, 20);
+      settings.defaultPotonganDelivery = clampPct(document.getElementById('setDefaultPotonganDelivery').value, 15);
+      settings.defaultPotonganOther = clampPct(document.getElementById('setDefaultPotonganOther').value, 10);
+      settings.defaultPpn = clampPct(document.getElementById('setDefaultPpn').value, 11);
+      settings.defaultServis = clampPct(document.getElementById('setDefaultServis').value, 10);
+      settings.defaultPajak = clampPct(document.getElementById('setDefaultPajak').value, 0);
+      settings.dailyTarget = Math.max(0, parseInt(document.getElementById('setDailyTarget').value, 10) || 0);
+      const oilVal = parseInt(document.getElementById('setOilInterval').value, 10);
+      settings.oilInterval = isNaN(oilVal) ? 2000 : Math.max(100, oilVal);
+      localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings));
+      syncSettingsInputs();
+      localUpdatedAt = Date.now();
+      localStorage.setItem(KEY_UPDATED_AT, String(localUpdatedAt));
+      scheduleAutoSync();
+      resetIncomeForm();
+      updateHeaderSaldo();
+      renderServices();
+      showToast('Pengaturan default disimpan!');
+    }
+    function updateCloudUI() {
+      const badge = document.getElementById('cloudStatusBadge');
+      const lastEl = document.getElementById('cloudLastSync');
+      if (navigator.onLine === false) {
+        badge.textContent = 'Tidak Ada Internet';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700';
+      } else if (/^https:\/\/script\.google\.com\//.test(cloudConfig.url || '')) {
+        badge.textContent = 'Terhubung';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700';
+      } else {
+        badge.textContent = 'Offline';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500';
+      }
+      if (lastEl) lastEl.textContent = cloudConfig.lastSync ? 'Sinkronisasi terakhir: ' + cloudConfig.lastSync : 'Belum pernah sinkronisasi online.';
+    }
+    function autoSaveCloudConfig() {
+      cloudConfig.url = document.getElementById('cloudUrl').value.trim();
+      cloudConfig.token = document.getElementById('cloudToken').value.trim();
+      cloudConfig.autoSync = document.getElementById('cloudAutoSync').checked;
+      try { localStorage.setItem(KEY_CLOUD, JSON.stringify(cloudConfig)); } catch (e) {}
+      writeCloudFallback(cloudConfig);
+      updateCloudUI();
+    }
+    function saveCloudConfig() {
+      const url = document.getElementById('cloudUrl').value.trim();
+      if (url && !/^https:\/\/script\.google\.com\//.test(url)) { showToast('URL harus berasal dari script.google.com'); return; }
+      autoSaveCloudConfig();
+      showToast(cloudConfig.autoSync ? 'Cloud & Auto-Sync aktif.' : 'Konfigurasi Cloud disimpan.');
+    }
+    function getBackupPayload() {
+      return { version: 2, exportedAt: new Date().toISOString(), updatedAt: localUpdatedAt || Date.now(), incomes, services, costTargets, settings, currentOdo };
+    }
+    function applyRestoredData(data, remoteTimestamp = 0) {
+      if (Array.isArray(data.incomes)) incomes = data.incomes;
+      if (Array.isArray(data.services)) services = data.services;
+      if (Array.isArray(data.costTargets)) costTargets = data.costTargets;
+      if (data.settings && typeof data.settings === 'object') {
+        settings = { ...settings, ...data.settings };
+        localStorage.setItem(KEY_SETTINGS, JSON.stringify(settings));
+        applyBrandTitle(); applyThemePreset(settings.theme, false); syncSettingsInputs();
+      }
+      if (typeof data.currentOdo === 'number' && data.currentOdo > 0) {
+        currentOdo = data.currentOdo;
+        localStorage.setItem(KEY_CURRENT_ODO, String(currentOdo));
+        document.getElementById('inputCurrentOdo').value = currentOdo;
+      }
+      localUpdatedAt = remoteTimestamp || Number(data.updatedAt) || Date.now();
+      localStorage.setItem(KEY_UPDATED_AT, String(localUpdatedAt));
+      persistData(false); resetIncomeForm(); updateHeaderSaldo(); renderServices(); renderHistory();
+    }
+    async function syncToCloud(isAuto = false) {
+      if (isSyncing || navigator.onLine === false) return;
+      const url = document.getElementById('cloudUrl').value.trim() || cloudConfig.url;
+      const token = document.getElementById('cloudToken').value.trim() || cloudConfig.token;
+      if (!url || !/^https:\/\/script\.google\.com\//.test(url)) { if (!isAuto) showToast('Isi URL Web App script.google.com yang valid.'); return; }
+      isSyncing = true;
+      try {
+        const payload = getBackupPayload();
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'push', token, payload, clientUpdatedAt: payload.updatedAt, force: !isAuto }) });
+        const result = await res.json();
+        if (!result || !result.ok) throw new Error(result && result.error ? result.error : 'Gagal menyimpan ke Cloud.');
+        cloudConfig.url = url; cloudConfig.token = token;
+        cloudConfig.lastSyncedRemoteAt = result.updatedAt || payload.updatedAt;
+        cloudConfig.lastSync = new Date().toLocaleString('id-ID');
+        localStorage.setItem(KEY_CLOUD, JSON.stringify(cloudConfig));
+        localStorage.setItem(KEY_LAST_BACKUP, String(Date.now()));
+        writeCloudFallback(cloudConfig);
+        updateCloudUI();
+        showToast(isAuto ? 'Auto-sync ke Cloud berhasil!' : 'Data berhasil di-upload ke Cloud!');
+      } catch (err) {
+        if (!isAuto) showToast('Gagal upload: ' + (err.message || 'Cek koneksi/URL'));
+      } finally { isSyncing = false; }
+    }
+    async function syncFromCloud() {
+      if (isSyncing || navigator.onLine === false) return;
+      const url = document.getElementById('cloudUrl').value.trim() || cloudConfig.url;
+      const token = document.getElementById('cloudToken').value.trim() || cloudConfig.token;
+      if (!url || !/^https:\/\/script\.google\.com\//.test(url)) { showToast('Isi URL Web App script.google.com yang valid.'); return; }
+      isSyncing = true;
+      try {
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'pull', token }) });
+        const result = await res.json();
+        if (!result || !result.ok) throw new Error(result && result.error ? result.error : 'Data Cloud kosong / token salah.');
+        const remoteAt = Number(result.payload && result.payload.updatedAt) || Date.now();
+        openConfirmModal('Tarik Data dari Cloud?', 'Data di HP ini akan diganti dengan data terbaru dari Cloud. Lanjutkan?', () => {
+          applyRestoredData(result.payload || {}, remoteAt);
+          cloudConfig.url = url; cloudConfig.token = token; cloudConfig.lastSyncedRemoteAt = remoteAt;
+          cloudConfig.lastSync = new Date().toLocaleString('id-ID');
+          localStorage.setItem(KEY_CLOUD, JSON.stringify(cloudConfig));
+          writeCloudFallback(cloudConfig);
+          updateCloudUI();
+          showToast('Data berhasil ditarik dari Cloud!');
+        });
+      } catch (err) { showToast('Gagal download: ' + (err.message || 'Cek koneksi/URL')); }
+      finally { isSyncing = false; }
+    }
+    function downloadBackupJSON() {
+      const blob = new Blob([JSON.stringify(getBackupPayload(), null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `backup-driver-${getTodayISO()}.json`; a.click();
+      URL.revokeObjectURL(url);
+      localStorage.setItem(KEY_LAST_BACKUP, String(Date.now()));
+      updateBackupReminderUI();
+      showToast('File Backup JSON diunduh!');
+    }
+    function handleRestoreJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try { applyRestoredData(JSON.parse(e.target.result)); showToast('Data berhasil dipulihkan dari JSON!'); }
+        catch (err) { showToast('File JSON tidak valid.'); }
+      };
+      reader.readAsText(file); event.target.value = '';
+    }
+    function confirmResetAll() {
+      openConfirmModal('Reset Semua Data?', 'Seluruh catatan pendapatan, servis, dan target biaya akan dihapus permanen. Masukkan password akun Anda untuk melanjutkan.', () => {
+        incomes = []; services = []; costTargets = []; currentOdo = 0;
+        localStorage.removeItem(KEY_CURRENT_ODO);
+        document.getElementById('inputCurrentOdo').value = '';
+        persistData(true); resetIncomeForm(); updateHeaderSaldo(); renderServices(); renderHistory();
+        showToast('Semua data telah direset.');
+      }, true);
+    }
+    function syncSettingsInputs() {
+      document.getElementById('setDefaultPotongan').value = settings.defaultPotongan;
+      document.getElementById('setDefaultPotonganFood').value = settings.defaultPotonganFood;
+      document.getElementById('setDefaultPotonganDelivery').value = settings.defaultPotonganDelivery;
+      document.getElementById('setDefaultPotonganOther').value = settings.defaultPotonganOther;
+      document.getElementById('setDefaultPpn').value = settings.defaultPpn;
+      document.getElementById('setDefaultPpnActive').checked = Boolean(settings.defaultPpnActive);
+      document.getElementById('setDefaultServis').value = settings.defaultServis;
+      document.getElementById('setDefaultPajak').value = settings.defaultPajak || 0;
+      document.getElementById('setDefaultPajakActive').checked = Boolean(settings.defaultPajakActive);
+      document.getElementById('setDailyTarget').value = settings.dailyTarget || '';
+      document.getElementById('setOilInterval').value = settings.oilInterval;
+      document.getElementById('authAutoLockMinutes').value = String(settings.autoLockMinutes || 1);
+    }
+
+    // ---------- INISIALISASI ----------
+    document.addEventListener('DOMContentLoaded', () => {
+      loadAllData();
+      try { applyDarkMode(localStorage.getItem(KEY_DARK_MODE) === '1'); } catch (e) {}
+      applyBrandTitle();
+      applyThemePreset(settings.theme, false);
+      syncSettingsInputs();
+      document.getElementById('inputTanggal').value = getTodayISO();
+      document.getElementById('srvDate').value = getTodayISO();
+      document.getElementById('authNewId').value = auth.id;
+      document.getElementById('cloudUrl').value = cloudConfig.url;
+      document.getElementById('cloudToken').value = cloudConfig.token;
+      document.getElementById('cloudAutoSync').checked = Boolean(cloudConfig.autoSync);
+      if (currentOdo > 0) document.getElementById('inputCurrentOdo').value = currentOdo;
+      updateCloudUI();
+      resetIncomeForm();
+      updateHeaderSaldo();
+      renderServices();
+      renderHistory();
+      lockApp();
+      try { if (!localStorage.getItem(KEY_GUIDE_SEEN)) openGuideModal(); } catch (e) {}
+    });
+  </script>
+</body>
+</html>
